@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "brain",
+  "version": "0.1.0",
+  "description": "The steps for 30 SEO jobs when you ask for one, and no \"done\" while a change would lose your pages their place on Google. Works in every project, without an account.",
+  "author": {
+    "name": "RankTape",
+    "email": "support@ranktape.com",
+    "url": "https://ranktape.com/"
+  },
+  "homepage": "https://ranktape.com/claude-seo/",
+  "license": "Apache-2.0",
+  "keywords": [
+    "seo",
+    "google",
+    "hooks",
+    "redirects",
+    "noindex",
+    "canonical",
+    "structured-data",
+    "ai-search",
+    "claude-code",
+    "codex"
+  ]
+}

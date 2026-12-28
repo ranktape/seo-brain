@@ -1,0 +1,10 @@
+{
+  "name": "ranktape",
+  "version": "1.0.0",
+  "description": "Ask about your own website in plain words: who came, what brought sales, what Google and AI answers show, and the one thing to fix next.",
+  "mcpServers": {
+    "ranktape": {
+      "httpUrl": "https://app.ranktape.com/mcp"
+    }
+  }
+}

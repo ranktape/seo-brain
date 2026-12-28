@@ -1,0 +1,12 @@
+# Read: can AI assistants read you and quote you?
+
+AI answers come from crawlers (OpenAI's OAI-SearchBot and ChatGPT-User, Anthropic's Claude-SearchBot and Claude-User, PerplexityBot, Google, Bing for Copilot) reading your pages. Training crawlers (GPTBot, ClaudeBot, CCBot, Google-Extended) are a separate choice.
+
+1. **Let the answer crawlers in.** In robots.txt, don't disallow the search/answer crawlers. Blocking training crawlers is the owner's choice and doesn't remove them from answers. Ask before changing robots.txt.
+2. **Firewalls.** If the test says a crawler was refused while a browser got in, the block is in the host or CDN (in Cloudflare, the bot and AI crawler settings under Security; Cloudflare can block AI crawlers by default on some plans and new sites). Only the owner can change that: give exact steps.
+3. **Real text in the HTML.** Many AI crawlers don't run JavaScript. If the test says text only appears after JavaScript, turn on server rendering or static generation for public pages. The look stays the same. On Lovable, older apps (React + Vite) arrive empty and newer ones (TanStack Start) don't: the owner types `/` in the project's chat and picks "Migrate to TanStack Start". On Base44 the finished copy goes only to robots it knows; Search Console's URL Inspection shows what Google got.
+4. **Say who you are**: Organization and WebSite JSON-LD on the home page, with `sameAs` links to real profiles only. Use the code the test gives you.
+5. **Say what each page is**: Product/SoftwareApplication, Article (with real author and date), FAQPage only where the questions are visibly on the page. Only facts that are on the page.
+6. **Quotable pages.** A clear one-sentence definition near the top ("Acme is an invoicing app for…"), headings phrased as the questions people ask with a direct answer right under each, and specific facts: numbers, prices, limits, dates. Research on generative engines (the GEO paper, KDD 2024) found that citing sources, adding statistics and quotations helped visibility most, and keyword stuffing didn't. Use only facts you can back up.
+7. **A Markdown copy of each page** (optional, growing practice): serve `text/markdown` when asked with `Accept: text/markdown`, following the open AEO spec (dualmark.dev). It changes nothing for visitors. Install the adapter for their framework rather than writing it by hand.
+8. **llms.txt** is optional and contested: fine to add, don't promise it does anything.

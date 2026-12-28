@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A security hole
+    url: https://ranktape.com/docs/security/
+    about: Write to support@ranktape.com instead of here.

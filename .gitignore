@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.ranktape/
+*.log
+.DS_Store

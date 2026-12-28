@@ -1,0 +1,28 @@
+---
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const practice = {
+  '@context': 'https://schema.org',
+  '@type': 'Dentist',
+  name: 'Fernhill Dental',
+  url: 'https://fernhill.example',
+  telephone: '+44 1530 555 010',
+  address: { '@type': 'PostalAddress', streetAddress: '4 Fern Hill', addressLocality: 'Ashby', addressCountry: 'GB' },
+  openingHours: 'Mo-Fr 08:00-17:00',
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify(practice)} />
+  </head>
+  <body>
+    <nav><a href="/">Fernhill Dental</a> <a href="/treatments">Treatments</a> <a href="/prices">Prices</a> <a href="/team">Team</a> <a href="/blog">Blog</a> <a href="/contact">Contact</a></nav>
+    <slot />
+    <footer>4 Fern Hill, Ashby. Open Monday to Friday, 8 to 5.</footer>
+  </body>
+</html>

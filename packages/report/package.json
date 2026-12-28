@@ -1,0 +1,18 @@
+{
+  "name": "@ranktape/report",
+  "version": "0.1.0",
+  "description": "Turns a RankTape test into a clean black-and-white PDF and Markdown file.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ranktape/engine": "workspace:*",
+    "pdfkit": "^0.20.2"
+  },
+  "devDependencies": {
+    "@types/pdfkit": "^0.17.7"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ranktape",
+  "version": "1.0.0",
+  "description": "Ask about your own website in plain words: who came, what brought sales, what Google and AI answers show, and the one thing to fix next.",
+  "author": {
+    "name": "RankTape",
+    "email": "support@ranktape.com",
+    "url": "https://ranktape.com/"
+  },
+  "homepage": "https://ranktape.com/docs/ai/",
+  "license": "Apache-2.0",
+  "keywords": [
+    "analytics",
+    "seo",
+    "website",
+    "search-console",
+    "ai-search",
+    "traffic",
+    "conversions",
+    "revenue"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "RankTape",
+        "shortDescription": "SEO and analytics you can ask",
+        "longDescription": "RankTape shows the owner of a website how people find it and what they do there. Connect it and ask in plain words.\n\nIt can answer\n• How many people came, from where, and which pages they read\n• Which sources brought sales\n• What people searched on Google, and which searches are close to page one\n• When ChatGPT, Claude or Perplexity opened a page, and who they sent\n• What a release did to visits and sales, or that it is too early to tell\n• What to fix first, and the source behind the advice\n\nIt can do, when you ask\n• Add a website, a goal, a tracked link, a note or an alert\n• Test a website and list what keeps Google and AI apps from reading it\n• Check a page you wrote before it goes live\n\nIt can't\n• Show you another owner's numbers\n• Delete a website or make it public\n• Take a password or a payment key: those are typed on RankTape's own page\n\nHow visitors are told\nRankTape's terms require the owner of a website to tell its visitors, in the website's own privacy notice, that visits are measured. RankTape writes that notice for the owner: what is collected, why, for how long, and a button a visitor can press to stop being counted. Recordings of visits are off until the owner turns them on. They hide everything people type, and never record a browser that sends Global Privacy Control.\n\nA number it doesn't have, it says it doesn't have. You need a RankTape account and one line of code on your website. When you connect, you choose View only, or View and create. You can end the connection at any time in Settings.",
+        "developerName": "RankTape",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read website numbers",
+          "Create goals, links and alerts"
+        ],
+        "websiteURL": "https://ranktape.com/",
+        "supportURL": "https://ranktape.com/docs/fix/",
+        "privacyPolicyURL": "https://ranktape.com/privacy/",
+        "termsOfServiceURL": "https://ranktape.com/terms/",
+        "defaultPrompt": [
+          "How did my website do this week, and what changed?",
+          "Which sources brought people who paid?",
+          "What is the one thing I should fix next?"
+        ],
+        "brandColor": "#0B7A43",
+        "brandColorDark": "#17E77D",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/ranktape-start/SKILL.md"
+    }
+  }
+}

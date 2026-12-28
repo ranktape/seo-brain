@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.ranktape/ranktape",
+  "title": "RankTape",
+  "description": "Ask about your website: visits, sales, Google searches, AI answers, and what to fix next.",
+  "version": "1.0.0",
+  "websiteUrl": "https://ranktape.com/docs/ai/",
+  "icons": [
+    {
+      "src": "https://ranktape.com/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.ranktape.com/mcp"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "ranktape",
+  "owner": {
+    "name": "RankTape",
+    "email": "support@ranktape.com"
+  },
+  "plugins": [
+    {
+      "name": "ranktape",
+      "source": "plugin",
+      "description": "Ask about your own website in plain words: who came, what brought sales, what Google and AI answers show, and the one thing to fix next."
+    }
+  ]
+}

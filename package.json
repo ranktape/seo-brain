@@ -1,0 +1,18 @@
+{
+  "name": "ranktape-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "bun run --cwd packages/cli build",
+    "test": "bun test",
+    "typecheck": "tsc -p packages/engine --noEmit && tsc -p packages/report --noEmit && tsc -p packages/cli --noEmit"
+  },
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@types/bun": "^1.4.4",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "ranktape",
+  "version": "0.1.0",
+  "description": "SEO for Claude Code, Codex, Gemini CLI and Grok Build: steps for 30 SEO jobs, a free site audit, and a check before deploy that catches lost pages.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "bin": {
+    "ranktape": "dist/ranktape.js"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "NOTICE",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "seo",
+    "seo-audit",
+    "seo-tools",
+    "technical-seo",
+    "ai-seo",
+    "aeo",
+    "geo",
+    "redirects",
+    "sitemap",
+    "claude-code",
+    "codex",
+    "gemini-cli",
+    "cursor",
+    "agent-skills",
+    "cli"
+  ],
+  "scripts": {
+    "build": "bun run scripts/build.ts",
+    "dev": "bun src/main.ts"
+  },
+  "devDependencies": {
+    "@ranktape/engine": "workspace:*",
+    "@ranktape/report": "workspace:*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ranktape/seo-brain.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://ranktape.com/claude-seo/"
+}

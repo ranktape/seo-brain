@@ -1,0 +1,24 @@
+{
+  "name": "ranktape",
+  "version": "1.0.0",
+  "description": "Ask about your own website in plain words: who came, what brought sales, what Google and AI answers show, and the one thing to fix next.",
+  "displayName": "RankTape",
+  "author": {
+    "name": "RankTape",
+    "email": "support@ranktape.com",
+    "url": "https://ranktape.com/"
+  },
+  "homepage": "https://ranktape.com/docs/ai/",
+  "license": "Apache-2.0",
+  "keywords": [
+    "analytics",
+    "seo",
+    "website",
+    "search-console",
+    "ai-search",
+    "traffic",
+    "conversions",
+    "revenue"
+  ],
+  "logo": "assets/logo.png"
+}

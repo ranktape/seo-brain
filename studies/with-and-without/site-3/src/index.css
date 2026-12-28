@@ -1,0 +1,7 @@
+:root { font: 18px/1.5 Georgia, serif; color: #2b2420; background: #f7f3ee; }
+body { margin: 0; }
+header, main, footer { max-width: 64rem; margin: 0 auto; padding: 1.5rem; }
+header { display: flex; justify-content: space-between; }
+nav a { margin-left: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }

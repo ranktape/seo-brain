@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ranktape": {
+      "type": "http",
+      "url": "https://app.ranktape.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "ranktape",
+  "description": "Ask about your website: visits, sales, Google searches, AI answers, and what to fix next.",
+  "owner": {
+    "name": "RankTape",
+    "email": "support@ranktape.com"
+  },
+  "plugins": [
+    {
+      "name": "brain",
+      "source": "./brain",
+      "description": "The steps for 30 SEO jobs when you ask for one, and no \"done\" while a change would lose your pages their place on Google. Works in every project, without an account."
+    },
+    {
+      "name": "ranktape",
+      "source": "./plugin",
+      "description": "Ask about your own website in plain words: who came, what brought sales, what Google and AI answers show, and the one thing to fix next."
+    }
+  ]
+}
