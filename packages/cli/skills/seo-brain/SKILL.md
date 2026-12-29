@@ -56,12 +56,13 @@ Then do **one** job, and next week say what came of the last one before you name
 
 ## A new page: only where there is a hole
 
-The best page to write is not the one with the easiest number. It is the one where people ask something and nobody answers it. Three commands, in this order:
+The best page to write is not the one with the easiest number. It is the one people look for and few have made, and that answers what the few leave out. Four commands, in this order:
 
-1. **`ranktape unanswered <site>`** finds it: what people type, what each asker needs, and what none of the pages standing there says. Read the pages it names yourself before you tell the owner "nobody": it is right most of the time, not always. Pass `--about "subject, subject"` when you know the trade better than the pages say.
-2. **Ask the owner the open questions, in your own words, one at a time.** They stand in the form it writes (`.ranktape/reports/facts-….md`). A number, a price, what happened with a real customer. Write down what they say, as they say it, and never fill a gap yourself. No fact, no page: pick another question.
-3. **`ranktape answer <number>`** writes the page from those facts and tests it blind among the pages that stand there. Its text is a draft: put it in the site's own design, read it aloud, run `ranktape write` on it, and ship it with the owner's yes.
-4. **When it is live: `ranktape links <number> --page <its address>`.** Pages that leave out what yours says, where it belongs, and what a link from each would do. The owner changes the mail and sends it, one person at a time. You never send it, and never write to more people than were read. See [references/links.md](references/links.md).
+1. **`ranktape gaps "<what is sold>"`** says what people type about it, and how many websites have made that page. **Never give the owner keywords from your memory:** of 505 that an AI called low competition, 346 were typed by nobody. Hold your own ideas against the same two questions first: `ranktape gaps --check keywords.txt`. A small count is room, not a promise, so look at Google's first page too.
+2. **`ranktape unanswered <site>`** finds the question in it: what people type, what each asker needs, and what none of the pages standing there says. Read the pages it names yourself before you tell the owner "nobody": it is right most of the time, not always. Pass `--about "subject, subject"` when you know the trade better than the pages say.
+3. **Ask the owner the open questions, in your own words, one at a time.** They stand in the form it writes (`.ranktape/reports/facts-….md`). A number, a price, what happened with a real customer. Write down what they say, as they say it, and never fill a gap yourself. No fact, no page: pick another question.
+4. **`ranktape answer <number>`** writes the page from those facts and tests it blind among the pages that stand there. Its text is a draft: put it in the site's own design, read it aloud, run `ranktape write` on it, and ship it with the owner's yes.
+5. **When it is live: `ranktape links <number> --page <its address>`.** Pages that leave out what yours says, where it belongs, and what a link from each would do. The owner changes the mail and sends it, one person at a time. You never send it, and never write to more people than were read. See [references/links.md](references/links.md).
 
 ## The loop, every task
 
@@ -118,7 +119,8 @@ Without an account (free, open source):
 | `ranktape made <site>` | Pages that are one page with a word swapped |
 | `ranktape keywords` · `ranktape rivals` | What people search, and who ranks for it |
 | `ranktape write <page>` | The draft check: eleven tests, each with the line and the fix |
-| `ranktape unanswered <site>` | Questions people type that no page standing there answers, the widest hole first. Start here for a new page |
+| `ranktape gaps "<what is sold>"` | What people type about it, and how many websites have made that page. Start here for a new page. `--check <file>` asks both about keywords you have |
+| `ranktape unanswered <site>` | Questions people type that no page standing there answers, the widest hole first |
 | `ranktape answer [1]` | The page that fills it: asks what only the owner knows, writes from facts, tests it blind |
 | `ranktape links [1]` | Who has a reason to link to it, the line where it belongs, and what each link would do |
 | `ranktape blind <site> --map` | The whole site: eight questions its next customers ask, the page that answers each, whether an AI uses it, and what to do first. Start here for the pages a site has already |
@@ -136,6 +138,8 @@ With RankTape connected, the agent also reads the site's live data through MCP:
 | `sift_searches` | Search Console asked in plain words: "long questions nobody clicks" |
 | `get_domain` | How strong the domain is, link by link, and who to ask next |
 | `check` | Is the site OK |
+| `open_spots` | Which page to make next: what people type, how many websites have the page, and where Google shows this site already. Pass `keywords` to check your own |
+| `see_search` | Google's real page and ChatGPT's real answer for one search, and the way in |
 | `places` | Where the site can show up |
 | `draft` | A brief for a new page |
 | `what_to_build` | The tools and templates the site's own searches ask for, and what Google shows for them |

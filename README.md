@@ -1,6 +1,49 @@
-<h1 align="center">RankTape SEO Brain</h1>
+<h1 align="center">RankTape: the SEO skill for Claude Code, Codex and Gemini CLI</h1>
 
-<p align="center"><b>Your AI says "done". Your pages just left Google.</b><br>It gave the site a nicer address and sent nobody on. Nothing looks broken, so you find out weeks later.<br>One command, and the AI in your project knows the steps before it starts, and gets checked before it stops.</p>
+<p align="center"><b>Ask your AI for keywords, and two of three are typed by nobody.</b><br>We asked one for 505 "that people really search for". Google's search box never finishes 346 of them.<br>This finds the ones people do type, and counts how many websites have already made that page.</p>
+
+```bash
+npx ranktape gaps "meal planner"
+```
+
+<p align="center"><img src="docs/pictures/gaps.svg" width="860" alt="What people type about a meal planner, and how many websites have made that page. A dot for each website, and a green ring where there is room for yours."></p>
+
+Ten seconds. No key, no account, nothing to install. You can start from a website, or from the list your AI gave you:
+
+```bash
+npx ranktape gaps yoursite.com            # works out what you sell, leaves out the pages you have
+npx ranktape gaps --check keywords.txt    # which of these does anybody type, and who has made the page?
+```
+
+With the [brain](#the-brain-your-ai-says-done-and-your-pages-just-left-google) in your project, your AI runs it by itself before it names a keyword. No terminal? [The same thing on a web
+page](https://ranktape.com/untapped-keywords/). You need Node 20.
+
+## Two numbers your AI can't know
+
+**How many websites have made that page.** We read 2,362,232,526 web addresses, one whole crawl of the public web (Common Crawl, December
+2026). An address is the search its owner hoped for: `/best-crm-for-dentists`. Every wording of one page counts as one, and what
+came out is a file of 24 MB that knows 10 million pages. It is fetched once. After that a question reads half a kilobyte of your own
+disk, and nobody sees what you look up.
+
+**Whether anybody types it.** Google's own search box is asked the way a person types: "meal planner for", then "for a", "for b". The
+sooner it names a search, the more people type it.
+
+**Does that tell you anything about Google?** We held both against it:
+
+| | |
+| --- | --- |
+| The 346 keywords the box never finishes | 80 searches a month in the US, all of them together |
+| The 82 it names early | 8,470 a month |
+| Fewer than 10 websites have the page | 2 of Google's first 10 results are made for that search |
+| 10 or more have it | 4 to 5 of them are |
+
+A small number is room, not a promise. How we checked, where it goes wrong, and the script that builds the file from the crawl:
+[studies/gaps](studies/gaps).
+
+## The brain: your AI says "done", and your pages just left Google
+
+It gave the site a nicer address and sent nobody on. Nothing looks broken, so you find out weeks later. One command, and the AI in your
+project knows the steps before it starts, and gets checked before it stops.
 
 ```bash
 npx ranktape brain
@@ -8,14 +51,15 @@ npx ranktape brain
 
 <p align="center"><img src="docs/pictures/gate.svg" width="760" alt="Asked to move a site to a new domain, Claude changes four files and says it is done. RankTape sends it back: nothing sends the visitors of the old domain on. Claude adds the redirect."></p>
 
-SEO for Claude Code, Codex, Gemini CLI and Grok Build (Cursor, until November). Free, no account, and the brain contacts nobody.
-`npx ranktape brain off` puts every file back the way it was. In Claude Code you can have it in every project at once, and your git sees nothing of it:
+For Claude Code, Codex, Gemini CLI and Grok Build (Cursor, until November). Free, no account, and the brain contacts nobody.
+`npx ranktape brain off` puts every file back the way it was. In Claude Code you can have it in every project at once, and your git sees
+nothing of it:
 
 ```
 /plugin install brain --marketplace ranktape/seo-brain
 ```
 
-## When you ask
+### When you ask
 
 Say "we're moving to a new domain", and before your AI touches a file it has the card for that job: what to look at first, the
 steps in order, what never to do, and how you will see that it worked. There are thirty. Read one yourself:
@@ -28,7 +72,7 @@ An AI answers from memory, and its memory of SEO is twenty years of blog posts. 
 carries the sentence it rests on and the page it stands on: `ranktape job drop --rules`. There are 331 of them, 269 from Google's own
 pages. `ranktape week --rules` opens every page again, and a rule whose sentence is gone stops counting.
 
-## When it wants to stop
+### When it wants to stop
 
 The gate compares your folder with what is live and sends the AI back for what you'd only notice weeks later:
 
@@ -48,7 +92,7 @@ You asked for exactly that? Say so once, and it stays: `ranktape gate ok <what> 
 tries and tells you what still stands. `ranktape gate log` is the list of what it caught. `--action` puts the same check on every
 pull request, whoever wrote it.
 
-## Is it any good?
+### Is it any good?
 
 **Does it help?** Ten requests an owner would type, on a website it had never seen, five times each. Claude Haiku 5.5 alone got 41 of
 50 right. The same model with the brain got 49. The ten requests, the marker and the one we got wrong are in
@@ -63,6 +107,7 @@ The same command holds a few more, each on its own. [How they work, and how far 
 
 | You wonder | You run |
 | --- | --- |
+| Which page should I make next? | `ranktape gaps "what you sell"` |
 | What do people ask that no page answers yet? | `ranktape unanswered yoursite.com`. In a check by hand, 11 of 14 of its "nobody says" [were right](docs/tools.md#how-far-you-can-trust-nobody) |
 | Would an AI use my words in its answer? | `ranktape blind yoursite.com` takes the names off and lets an AI choose, ten times |
 | Can Google and the AI apps find, open and read my site? | `ranktape test yoursite.com` gives a score out of 100, every fix in order, and a PDF. On websites it had never seen, 9 of its 10 complaints [were right](studies/accuracy) |
@@ -90,7 +135,8 @@ It also learns to say no. No made-up numbers, no hundred pages in a day, no fake
 **What does it cost?** Nothing from us. Ten rounds are about 40,000 tokens of a small model, a map or a search for holes about 150,000: cents with a key, part
 of your plan with Claude Code or Codex, free with Ollama. Give Ollama a model of some size: a tiny one mixes up the letters.
 
-**What leaves my computer?** With the brain, nothing: `brain`, `job` and `gate` contact nobody. Some of the other tools hand lines of public
+**What leaves my computer?** With the brain, nothing: `brain`, `job` and `gate` contact nobody. `gaps` asks Google's search box what you sell, and counts the
+websites on your own disk. Some of the other tools hand lines of public
 pages to the AI you chose. `road`, `domain` and `links` ask our server about the domains you name, because the map of 126 million
 websites is there. [PRIVACY.md](PRIVACY.md) has the details.
 

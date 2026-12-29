@@ -9,7 +9,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const VERSION = '0.1.0';
+const VERSION = '0.2.0';
 const given = process.argv.slice(2);
 const hook = given[0] === 'start' || given[0] === 'stop';
 // Codex names its plugins' folder PLUGIN_ROOT as well.

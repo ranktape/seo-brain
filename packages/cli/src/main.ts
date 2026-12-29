@@ -10,6 +10,7 @@ import { agentCommand, dataCommand, deployCommand, leaveCommand, privateCommand 
 import { connectCommand } from './commands/connect';
 import { earthCommand, installCommand, payCommand, reportsSent, setupCommand, readsCommand, statusCommand } from './commands/site-setup';
 import { guardCommand, themeCommand } from './commands/design';
+import { gapsCommand } from './commands/gaps';
 import { gateCommand, type Agent } from './commands/gate';
 import { jobCommand, startHook } from './commands/job';
 import { growCommand } from './commands/grow';
@@ -50,6 +51,12 @@ ${bold('Connect')}  ${dim('your site to your dashboard, in one command')}
 ${bold('Every week')}
   ranktape week               What Google is doing, and the eight things to look at on your site this week, read live
                              from Google and Bing. --rules opens the page behind every rule again. --md  --json
+
+${bold('What do people type that few have made?')}
+  ranktape gaps ["<what you sell>" | site]   What people type about it, and how many websites have made that page:
+                             counted in 2.4 billion web addresses, on this computer. No key, no account.
+                             --check keywords.txt asks both about a list you or your AI has already
+                             --many 15  --has "dentists, vets"  --picture  --country IN  --json
 
 ${bold('What has nobody answered?')}
   ranktape unanswered <site>  Questions people type that no page standing there answers, the widest hole first. It reads
@@ -246,6 +253,8 @@ async function main(): Promise<void> {
       return paceCommand(args);
     case 'blind':
       return args.flags.map === undefined ? blindCommand(args) : mapCommand(args);
+    case 'gaps':
+      return gapsCommand(args);
     case 'unanswered':
       return unansweredCommand(args);
     case 'answer':

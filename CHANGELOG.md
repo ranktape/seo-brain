@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- `ranktape gaps "<what you sell>"`: what people type about it, and how many websites have made that page, counted in 2.36 billion web
+  addresses on your own computer. `--check keywords.txt` asks both about a list you or your AI has already. How far to trust it, and
+  the script that builds the count: [studies/gaps](studies/gaps).
+- The brain tells your AI never to give you keywords from memory.
+
 ## 0.1.0 (28 December 2026)
 
 The first public release.

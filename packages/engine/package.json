@@ -1,6 +1,6 @@
 {
   "name": "@ranktape/engine",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The test behind `npx ranktape`: can people and AI find your site, read it, spell it and believe it?",
   "type": "module",
   "license": "Apache-2.0",

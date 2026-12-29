@@ -1,6 +1,6 @@
 {
   "name": "ranktape",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "SEO for Claude Code, Codex, Gemini CLI and Grok Build: steps for 30 SEO jobs, a free site audit, and a check before deploy that catches lost pages.",
   "type": "module",
   "license": "Apache-2.0",

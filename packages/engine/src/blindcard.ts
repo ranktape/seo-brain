@@ -1,5 +1,6 @@
 import { nameInAddress, type BlindResult } from './blind';
 import { summed, type MapRow } from './blindmap';
+import { saidCount, type Gap } from './gapmap';
 import type { Opening } from './unanswered';
 
 /**
@@ -133,4 +134,41 @@ function twoLines(text: string, room: number): string[] {
   if ([...text].length <= room) return [text];
   const at = text.lastIndexOf(' ', room);
   return at < room / 3 ? [cut(text, room)] : [text.slice(0, at), cut(text.slice(at + 1), room)];
+}
+
+/**
+ * What people type, and who has made it: one dot for each website with that page, up to forty. An empty line with a ring is a
+ * search nobody much has answered.
+ */
+export function gapCard(title: string, open: Gap[], crowded: Gap[], read: number): string {
+  const width = 920;
+  const rows = [...open.slice(0, 8), ...crowded.slice(0, 3)];
+  const top = 128;
+  const height = top + rows.length * 44 + 40;
+  const from = 430;
+  const step = 9.4;
+  const most = 40;
+  const line = rows.map((g, i) => {
+    const y = top + i * 44;
+    const n = g.sites ?? 0;
+    const free = i < Math.min(8, open.length);
+    return [
+      `<rect x="${LEFT - 14}" y="${y - 20}" width="${width - 2 * LEFT + 28}" height="40" rx="9" class="${i % 2 ? 'bg' : 'band'}"/>`,
+      `<text x="${LEFT}" y="${y + 6}" class="${free ? 'mine' : 'name'}">${esc(cut(g.search, 42))}</text>`,
+      ...Array.from({ length: Math.min(n, most) }, (_, k) => `<circle cx="${(from + k * step).toFixed(1)}" cy="${y}" r="3.2" class="on"/>`),
+      free ? `<circle cx="${(from + n * step + 3).toFixed(1)}" cy="${y}" r="6.5" class="ring"/>` : '',
+      `<text x="${width - LEFT}" y="${y + 6}" text-anchor="end" class="${free ? 'mine' : 'name'}">${saidCount(g.sites)}</text>`,
+    ].join('');
+  });
+  const size = read >= 1e9 ? `${(read / 1e9).toFixed(1).replace(/\.0$/, '')} billion` : `${Math.round(read / 1e6)} million`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${esc(`${title}: what people type, and how many websites have made that page. ${rows.map((g) => `${g.search}: ${saidCount(g.sites)}`).join(', ')}.`)}">
+${STYLE}<style>.band{fill:#f6f8f9}.ring{fill:none;stroke:#12a56a;stroke-width:3}@media (prefers-color-scheme:dark){.band{fill:#141a20}.ring{stroke:#3ecf8e}}</style>
+<rect class="bg" width="${width}" height="${height}" rx="0"/>
+<text x="${LEFT}" y="54" class="q">${esc(cut(title, 34))}</text>
+<text x="${LEFT}" y="82" class="sub">What people type</text>
+<text x="${from}" y="82" class="sub">Websites with that page</text>
+${line.join('\n')}
+<text x="${LEFT}" y="${height - 16}" class="foot">From ${size} web addresses. The ring is room for yours.</text>
+</svg>
+`;
 }

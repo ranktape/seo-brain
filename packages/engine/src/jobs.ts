@@ -138,12 +138,13 @@ export const JOBS: Job[] = [
     name: 'Choose what to write about',
     asks: 'keyword research, what should I write',
     calls: [[/\bkeywords?\b/, 4], [/\bkeyword (research|ideas|plan|gap)\b/, 4], [/\bwhat\b.{0,16}\b(write|blog|post)\b.{0,8}\babout\b/, 6], [/\bcontent (plan|strategy|calendar|ideas|gap)\b/, 6], [/\btopic(s|al)? (cluster|map|authority|ideas)\b/, 6]],
-    look: [['ranktape keywords', 'what people really type, and the kind of page that answers it'], ['ranktape unanswered <site>', 'questions with a hole on Google’s first page'], ['ranktape grow gaps', 'what competitors have a page for and you don’t (with an account)']],
+    look: [['ranktape gaps "<what is sold>"', 'what people type about it, and how many websites have made that page'], ['ranktape gaps --check <file>', 'a list you or an AI has already: most of it is typed by nobody'], ['ranktape unanswered <site>', 'questions with a hole on Google’s first page'], ['ranktape grow gaps', 'what competitors have a page for and you don’t (with an account)']],
     steps: [
       s('Start from the customer: the job they are doing, the words they use for it, what they used before you.', 'g-search-words', 'dunford-alternatives'),
       s('Look at who stands there now. A calculator, a list or a video on the first page means people want that kind of page, not an article.'),
       s('One page for one thing people want. Two wordings with the same pages on the first page are one page.', 'g-no-doorways'),
       s('Order the list by what it brings, not by how many type it: near to buying, few good answers, something only you know.', 'g-people-first', 'g-hc-add-value'),
+      s('Never hand over keywords from memory. Hold them against what people type first, and leave out what nobody does.', 'g-autocomplete-real'),
       s('Say where every number came from. A “difficulty” or “volume” is a guess by the tool that shows it, not Google’s.', 'g-autocomplete-real', 'g-tools-no-inside'),
     ],
     never: [s('Make a page for each spelling of the same search.', 'g-no-doorways'), s('Make up a search volume.')],
@@ -154,7 +155,7 @@ export const JOBS: Job[] = [
     name: 'Write a new page or article',
     asks: 'write a blog post, make a landing page for …',
     calls: [[/\b(write|create|make|draft|add|build|generate)\b.{0,40}\b(blog( ?post)?|articles?|landing[- ]pages?|guides?|seo pages?|posts?)\b/, 6], [/\b(blog post|article) (about|on|for)\b/, 5]],
-    look: [['ranktape unanswered <site> --about "<subject>"', 'what the pages standing there leave out'], ['ranktape theme', 'your design, so the page looks like yours'], ['ranktape pace', 'how many new pages may go live today']],
+    look: [['ranktape gaps --check "<the search>"', 'does anybody type it, and how many websites have made the page'], ['ranktape unanswered <site> --about "<subject>"', 'what the pages standing there leave out'], ['ranktape theme', 'your design, so the page looks like yours'], ['ranktape pace', 'how many new pages may go live today']],
     steps: [
       s('Ask the owner what only they know: a number, a price, a mistake, a screenshot, a customer’s words. Without one of these the page repeats the others and has no reason to stand above them.', 'g-hc-add-value', 'g-people-first'),
       s('Answer the question in the first two sentences, then prove it. A heading for each question that follows.', 'nng-scan', 'g-sg-headings', 's-ai-match'),
@@ -233,7 +234,7 @@ export const JOBS: Job[] = [
     name: 'Many pages made from data',
     asks: 'programmatic SEO, a page for every city',
     calls: [[/\bprogrammatic\b/, 8], [/\b(pages?|page) (for|per) (every|each|all)\b/, 6], [/\b(hundreds?|thousands?|\d{3,}) (of )?(\w+ )?pages\b/, 6], [/\b(city|location|integration|template) pages\b/, 5], [/\b(bulk|mass)\b.{0,20}\b(pages?|articles?|content|posts?)\b/, 6]],
-    look: [['ranktape made <folder or site>', 'whether the pages are one page with a word swapped'], ['ranktape pace', 'how many may go live this week']],
+    look: [['ranktape gaps --check <file>', 'which of the pages anybody types, one search on each line'], ['ranktape made <folder or site>', 'whether the pages are one page with a word swapped'], ['ranktape pace', 'how many may go live this week']],
     steps: [
       s('Asked for a page per town or customer, and nothing differs but the name? Make one page that names them all, and stop there. Tell the owner what a page of its own needs: how to get there, who works there, what it costs there.', 'g-no-doorways'),
       s('First the data, then the pages. Name the fact that is different on each page and that people can’t get in one place elsewhere: a price, a count, a map, a comparison. No such fact, no pages.', 'g-no-mass-ai-pages', 'g-hc-add-value'),

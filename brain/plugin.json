@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "brain",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The steps for 30 SEO jobs when you ask for one, and no \"done\" while a change would lose your pages their place on Google. Works in every project, without an account.",
   "author": {
     "name": "RankTape",

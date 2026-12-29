@@ -61,9 +61,11 @@ export { hasInside, onePass, wordsOn, type Piece } from './onepass';
 export { asMarkdown } from './markdown';
 export { passagesOf, unmarked, type Passage, type PassageKind } from './passages';
 export * from './blind';
-export { blindCard, holeCard, mapCard, shortAddress } from './blindcard';
+export { blindCard, gapCard, holeCard, mapCard, shortAddress } from './blindcard';
 export * from './blindmap';
 export * from './unanswered';
+export { askTyped, checkTyped, customerIn, FEW, gapsOf, LATEST_MAP, openMap, readMap, saidCount, websitesWith, type Gap, type Gaps, type Often, type Typed, type WebMap } from './gapmap';
+export { customerKey, pageKey, rootsOf } from './gapwords';
 export * from './performance';
 export * from './performance-log';
 export * from './linkers';
@@ -73,6 +75,7 @@ export { BOTS, probeBots, type BotInfo, type BotProbe } from './probes';
 export { checkCheckout, type CheckoutRoad, type RoadReason, type RoadResult, type RoadSignals, type RoadState, type RoadStep } from './checkout';
 export { placesFor, type Places } from './places';
 export { openForms, type OpenForm, type TypedKind } from './forms';
+export { categoryGuesses, confirmCategory } from './category';
 export { iconOf, leftoverWords, leftoversIn, printOf, type Leftover, type LeftoverKind } from './leftovers';
 export { crawl, readSitemaps, type Crawl, type SitemapInfo } from './crawl';
 export * from './traffic';
@@ -92,7 +95,7 @@ export { FILE_ADDRESS, meantToBeFound, secondWayIn, standsByItself } from './sur
 export { pathFor, toolJob } from './tooljob';
 export { checkTool, namesTool, WORDS_BEFORE, type ToolFacts, type ToolReport, type ToolTest, type ToolTestId, type ToolVerdict } from './toolpage';
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.2.0';
 
 export interface RunOptions {
   url: string;

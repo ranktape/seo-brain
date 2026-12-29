@@ -2,6 +2,30 @@
 
 Each works alone, without the brain and without an account. `npx ranktape help` prints every command.
 
+## What people type, and who has made the page
+
+```bash
+npx ranktape gaps "meal planner"
+npx ranktape gaps yoursite.com
+npx ranktape gaps --check keywords.txt
+```
+
+Two questions, and an AI knows the answer to neither:
+
+1. **Does anybody type it?** Google's search box is asked the way a person types: "meal planner for", then "for a", "for b"… The
+   sooner it names a search, the more people type it.
+2. **How many websites have made that page?** Counted in the addresses of one whole crawl of the public web, 2.36 billion of them.
+   "Best CRM for dentists", "dental-practice-crm" and "crm-software-for-dentist" are one page, so they are counted together.
+
+The count lives in one file of 24 MB: 10 million pages that three websites or more have made, kept as pieces of a hash. It is
+fetched once, and each question reads half a kilobyte of it. Nothing you look up in it leaves your computer.
+
+`--check` takes a list, from an AI or a tool, and sorts it: room, crowded, typed by nobody. `--picture` draws it. `--has "dentists,
+vets"` leaves out customers you have a page for; with a website it finds them itself. `--country IN` asks as somebody in India
+would. `--json` is for your AI.
+
+How far to trust it: [studies/gaps](../studies/gaps).
+
 ## Find the question nobody has answered
 
 It takes what people type about your trade, opens the pages that stand there, reads them line by line, and shows you what none of
