@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { readChecks } from './checks/read';
+import { allowed, parseRobots } from './robots';
 import { MIND } from './mind';
 import { NEWS_FEEDS, parseNews, type News } from './news';
 import { BOTS } from './probes';
@@ -167,6 +168,33 @@ describe('changing our mind', () => {
     expect(search).toMatchObject({ status: 'fail', title: 'Your robots.txt keeps out ChatGPT search' });
     // The fix lets the search crawler in, and leaves the owner's other choice alone.
     expect(search.fix!.code!.text).toBe('User-agent: OAI-SearchBot\nAllow: /');
+  });
+
+  test('keeping out Google-Extended costs the Gemini app, and is never called harmless', () => {
+    const of = (text: string) => {
+      const robots = parseRobots(text);
+      return readChecks({
+        crawl: { origin: 'https://a.example', home: page, pages: [page], robots },
+        stack: {}, places: { robots: 'public/robots.txt', layout: 'layout' }, bots: BOTS.map((bot) => ({ bot, allowed: allowed(robots, bot.token, '/'), status: 200, refused: false, thin: false })),
+        twin: null, rendered: null, brand: { name: 'Acme' }, human: { price: 'hidden' }, keywords: { questions: [] }, context: {},
+      } as unknown as Parameters<typeof readChecks>[0]);
+    };
+    const gemini = (text: string) => of(text).find((c) => c.id === 'gemini-app');
+    const shut = gemini('User-agent: Google-Extended\nDisallow: /')!;
+    expect(shut).toMatchObject({ status: 'warn', title: 'The Gemini app can’t answer with your pages', fix: { code: { file: 'public/robots.txt', text: 'User-agent: Google-Extended\nAllow: /' } } });
+    // It is the owner's choice, and both sides of it are said.
+    expect(shut.fix!.how).toContain('They also let Google train on your pages, so it’s your choice. To stay out, change nothing.');
+    // The fix does what it says.
+    expect(gemini(`User-agent: Google-Extended\nDisallow: /\n\n${shut.fix!.code!.text}`)!.status).toBe('pass');
+    expect(gemini('User-agent: __usage_ai-training\nDisallow: /')).toMatchObject({ status: 'warn', title: 'From 2027 your no to AI training shuts the Gemini app out too' });
+    expect(gemini(`User-agent: __usage_ai-training\nDisallow: /\n\n${shut.fix!.code!.text}`)!.status).toBe('pass');
+    expect(gemini('User-agent: GPTBot\nDisallow: /')!.status).toBe('pass');
+    // Shut for everybody is one fault, said once.
+    expect(gemini('User-agent: *\nDisallow: /')).toBeUndefined();
+    // "You block training crawlers, and that costs you no answers" never counts this one.
+    const line = (text: string) => of(text).find((c) => c.id === 'ai-robots')!.why;
+    expect(line('User-agent: Google-Extended\nDisallow: /')).toBe('ChatGPT, Claude, Perplexity and others can all read you.');
+    expect(line('User-agent: GPTBot\nUser-agent: Google-Extended\nDisallow: /')).toStartWith('You block 1 training');
   });
 
   test('markup and question boxes weigh little, and nothing asks for an FAQ section to please an AI', () => {

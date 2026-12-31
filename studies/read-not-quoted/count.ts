@@ -22,7 +22,21 @@ const has = (t: string, keys: string[]): number => {
 };
 const times = (t: string, re: RegExp): number => (t.match(re) ?? []).length;
 
-type Measure = (p: { url: string; html: string; title: string; place: number; year: string; keys: string[]; near: number[]; passages: ReturnType<typeof passagesOf>; text: string; total: number }) => number;
+const SOCIAL = /(?:^|\.)(?:facebook|twitter|x|instagram|linkedin|pinterest|youtube|youtu|tiktok|threads|whatsapp|wa|t|reddit|telegram|flipboard|addtoany|sharethis)\.(?:com|net|be|me|co)$/;
+const main = (host: string): string => host.split('.').slice(/\.(?:co|com|org|net|gov|ac|edu)\.[a-z]{2}$/.test(host) ? -3 : -2).join('.');
+/** The pages of other websites a page sends people to from its own words: each once, the menu, the footer and social buttons left out. */
+function linksOut(from: string, markdown: string): number {
+  const own = main(new URL(from).hostname);
+  const out = new Set<string>();
+  for (const [, link] of markdown.matchAll(/\]\((https?:[^)\s]+)\)/g)) {
+    if (!URL.canParse(link!)) continue;
+    const { hostname, pathname } = new URL(link!);
+    if (main(hostname) !== own && !SOCIAL.test(hostname)) out.add(hostname.replace(/^www\./, '') + pathname);
+  }
+  return out.size;
+}
+
+type Measure = (p: { url: string; html: string; markdown: string; title: string; place: number; year: string; keys: string[]; near: number[]; passages: ReturnType<typeof passagesOf>; text: string; total: number }) => number;
 const MEASURES: Record<string, Measure> = {
   'A better place in the AI’s own list': (p) => -p.place,
   'The question’s words together in one passage': (p) => Math.max(...p.passages.map((x) => has(`${x.head} ${x.text}`, p.keys))),
@@ -39,6 +53,7 @@ const MEASURES: Record<string, Measure> = {
   'More words': (p) => p.total,
   'More headings': (p) => new Set(p.passages.map((x) => x.head)).size,
   'More links': (p) => times(p.html, /<a [^>]*href=["']https?:/gi),
+  'More links to other websites': (p) => linksOut(p.url, p.markdown),
   'The best passage in the first fifth of the page': (p) => +(Math.max(...p.near.slice(0, Math.ceil(p.near.length / 5))) >= Math.max(...p.near)),
   'It is a home page': (p) => +(new URL(p.url).pathname.length < 2),
 };
@@ -70,7 +85,7 @@ for (const { q, at, pages } of questions) {
     }
     meet('has its words in the HTML', p.quoted);
     if (passages.length > 600) continue;
-    const seen = { url: p.url, html: page.html, title: /<title[^>]*>([^<]*)/i.exec(page.html)?.[1] ?? '', place: p.place, year: at.slice(0, 4), keys, near: closeness(q, passages), passages, text: passages.map((x) => x.text).join(' '), total };
+    const seen = { url: p.url, html: page.html, markdown: page.markdown, title: /<title[^>]*>([^<]*)/i.exec(page.html)?.[1] ?? '', place: p.place, year: at.slice(0, 4), keys, near: closeness(q, passages), passages, text: passages.map((x) => x.text).join(' '), total };
     read.push({ quoted: p.quoted > 0, of: Object.values(MEASURES).map((m) => m(seen)) });
   }
   const quoted = read.map((r) => r.quoted);

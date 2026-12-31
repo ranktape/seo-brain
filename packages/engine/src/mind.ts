@@ -15,6 +15,13 @@ export interface MindChange {
 
 export const MIND: MindChange[] = [
   {
+    date: '2026-12-31',
+    was: 'Keeping out Google-Extended only stops AI training. You stay in every answer.',
+    now: 'It also takes you out of the Gemini app’s answers. Google Search stays as it is.',
+    because: ['g-extended-grounding', 'g-extended-not-search'],
+    checks: ['read:gemini-app'],
+  },
+  {
     date: '2026-12-26',
     was: 'Every search worth going for gets a page that answers it in words.',
     now: "Look at Google's first page before you make anything. Where three of the first ten are tools, make one small tool instead.",

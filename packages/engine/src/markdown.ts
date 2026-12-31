@@ -48,8 +48,9 @@ export function asMarkdown(html: string, url: string): string {
     }
     return text;
   };
-  // Two pieces a style sheet sets apart ("86% fewer" over "Google views a day") need a space in plain text.
-  const apart = (text: string) => text.replace(/(\*\*[^*\n]+\*\*)(?=[\p{L}\p{N}])/gu, '$1 ');
+  // Two pieces a style sheet sets apart ("86% fewer" over "Google views a day") need a space in plain text. Each bold part
+  // is taken whole, one after another: the end of one was once read as the start of the next, and "** safe**" came out.
+  const apart = (text: string) => text.replace(/(\*\*(?:[^*\n]|\*(?!\*))+\*\*)([\p{L}\p{N}])?/gu, (_, bold: string, next?: string) => (next ? `${bold} ${next}` : bold));
   const line = (n: Node) => apart((n as HTMLElement).childNodes.map(inline).join('')).replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').trim();
   const flat = (n: Node) => line(n).replace(/\s*\n\s*/g, ' ');
   const cell = (n: Node) => (hasBlocks(n) ? (n as HTMLElement).childNodes.map((c) => (tagOf(c) ? flat(c) : inline(c))).join(' ') : flat(n)).replace(/\s+/g, ' ').replace(/\|/g, '\\|').trim();
@@ -70,12 +71,33 @@ export function asMarkdown(html: string, url: string): string {
       .filter(Boolean)
       .join('\n');
   };
+  /** Apps often draw a table out of plain boxes, and say so in their roles. */
+  const roleOf = (n: Node): string => (n.nodeType === NodeType.ELEMENT_NODE ? ((n as HTMLElement).getAttribute('role') ?? '') : '');
+  const drawn = (n: Node): boolean => /^(?:table|grid)$/.test(roleOf(n)) && (n as HTMLElement).querySelectorAll('[role=row]').some((r) => r.querySelectorAll('[role=cell],[role=gridcell]').length > 0);
   const table = (el: HTMLElement): string => {
-    const rows = el.querySelectorAll('tr').map((tr) => tr.childNodes.filter((c) => /^t[hd]$/.test(tagOf(c))).map(cell)).filter((r) => r.some(Boolean));
+    const lines = tagOf(el) === 'table' ? el.querySelectorAll('tr').map((tr) => tr.childNodes.filter((c) => /^t[hd]$/.test(tagOf(c)))) : el.querySelectorAll('[role=row]').map((r) => r.querySelectorAll('[role=cell],[role=gridcell],[role=columnheader],[role=rowheader]'));
+    const rows = lines.map((r) => r.map(cell)).filter((r) => r.some(Boolean));
     if (!rows.length) return '';
     const wide = Math.max(...rows.map((r) => r.length));
     const row = (r: string[]) => `| ${Array.from({ length: wide }, (_, i) => r[i] ?? '').join(' | ')} |`;
     return [row(rows[0]!), `|${' --- |'.repeat(wide)}`, ...rows.slice(1).map(row)].join('\n');
+  };
+
+  /** A term and what stands beside it, one pair a line: "- Search: 26.6". */
+  const pairs = (el: HTMLElement): string => {
+    const rows: Array<{ term: string; says: string[] }> = [];
+    const read = (n: Node) => {
+      for (const c of n.childNodes) {
+        const tag = tagOf(c);
+        if (!tag || !shown(c)) continue;
+        const text = tag === 'dt' || tag === 'dd' ? cell(c).replace(/\\\|/g, '|') : '';
+        if (tag === 'dt') rows.push({ term: text, says: [] });
+        else if (tag !== 'dd') read(c);
+        else if (text) (rows.at(-1) ?? rows[rows.push({ term: '', says: [] }) - 1]!).says.push(text);
+      }
+    };
+    read(el);
+    return rows.map(({ term, says }) => [term, says.join('; ')].filter(Boolean).join(': ')).filter(Boolean).map((row) => `- ${row}`).join('\n');
   };
 
   const walk = (n: Node) => {
@@ -99,7 +121,14 @@ export function asMarkdown(html: string, url: string): string {
       else if (tag === 'p' || tag === 'figcaption' || tag === 'caption') block(line(el));
       else if (tag === 'ul' || tag === 'ol') block(list(el, 0));
       else if (tag === 'pre') block(`\`\`\`\n${el.text.replace(/^\n|\s+$/g, '')}\n\`\`\``);
-      else if (tag === 'table') block(table(el));
+      else if (tag === 'table' || drawn(el)) block(table(el));
+      else if (tag === 'dl') block(pairs(el));
+      else if (tag === 'details') {
+        const at = out.length;
+        walk(el);
+        // A menu that only jumps about the page leaves nothing behind but its own name.
+        if (out.length === at + 1 && el.childNodes.some((c) => tagOf(c) === 'summary')) out.length = at;
+      }
       else if (tag === 'hr') continue;
       else if (tag === 'blockquote') {
         const at = out.length;

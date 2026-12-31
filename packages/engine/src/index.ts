@@ -70,7 +70,7 @@ export * from './performance';
 export * from './performance-log';
 export * from './linkers';
 export { LOVABLE_UPGRADE, copyKeeper, fillFromCopy, lovableKind, neverDrawn, withCopies, type CopySeen } from './plaincopy';
-export { parseRobots, allowed, ruleMatches, type Robots } from './robots';
+export { parseRobots, allowed, ruleMatches, byCloudflare, geminiDoor, trainingWish, TRAINING_LINE, type Robots } from './robots';
 export { BOTS, probeBots, type BotInfo, type BotProbe } from './probes';
 export { checkCheckout, type CheckoutRoad, type RoadReason, type RoadResult, type RoadSignals, type RoadState, type RoadStep } from './checkout';
 export { placesFor, type Places } from './places';

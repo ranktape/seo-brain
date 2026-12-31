@@ -70,6 +70,15 @@ describe('answer first (rater guidelines 5.2.2: the most helpful content near th
     const f = verdict(r, 'answer').findings;
     expect(f.map((x) => x.line)).toEqual([5]);
   });
+
+  test('a table or a list right under its heading is the answer: its rows are read together', () => {
+    const under = (rows: string) => verdict(checkDraft({ text: `Setup takes 10 minutes.\n\n## How much does each plan cost?\n\n${rows}\n\nPay by card.` }), 'answer');
+    expect(under('| Plan | A month |\n| --- | --- |\n| Small | $10 |\n| Large | $20 |').verdict).toBe('pass');
+    expect(under('- Small: $10\n- Large: $20').verdict).toBe('pass');
+    const none = under('| Plan | Good for |\n| --- | --- |\n| Small | a shop |\n| Large | a chain |');
+    expect(none.findings.map((f) => f.line)).toEqual([5]);
+    expect(none.findings[0]!.fix).toContain('nothing in the list under it is one');
+  });
 });
 
 describe('rhythm (readability, not AI detection)', () => {

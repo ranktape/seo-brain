@@ -50,6 +50,8 @@ Never plant them. Google: "seeking inauthentic 'mentions' across the web isn't a
 
 - `OAI-SearchBot` and `PerplexityBot` decide whether you can be in ChatGPT's search and Perplexity's results. Let them in.
 - `GPTBot` is training only: keeping it out is a fair choice and costs no answers.
+- `Google-Extended` is training **and** answers in the Gemini app: keeping it out takes the site out of those answers, not out of Google Search ([Google](https://developers.google.com/crawling/docs/google-extended)). Cloudflare can add that line by itself. Two lines in the site's own file, `User-agent: Google-Extended` and `Allow: /`, win over it.
+- `__usage_ai-training` is a shared line that says no to training by all AI companies at once. Google [plans to read it](https://developers.google.com/search/blog/2026/10/ai-training-control) in early 2027, and will take a no there as a no to Google-Extended too, unless that is named.
 - `ChatGPT-User` and `Perplexity-User` come when a person asks for a page. Keeping them out doesn't take you out of search.
 - Google shows a site in its AI answers only while its switch in Search Console is on.
 

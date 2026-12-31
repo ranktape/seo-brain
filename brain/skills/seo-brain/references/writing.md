@@ -32,6 +32,17 @@ Things only this site can add:
 - a photo, a screenshot, a table nobody else has;
 - a clear call that others are too careful to make.
 
+**Ask before you write.** The owner has most of this and won't think to say it. One question at a time, in their language:
+
+1. What did you try, count or measure about this yourself?
+2. What do most people get wrong about it?
+3. When did it last go wrong, for you or a customer, and what fixed it?
+4. What does it really cost, in money or hours, and what makes it cost more?
+5. Who should not buy it, and what do you tell them?
+6. What does a new customer ask first, in their words?
+
+A general answer ("it depends", "quality matters") gets one more question: "When did that last happen?" Keep their words. Never fill in an answer for them, and leave the part out if they don't know.
+
 Google asks: "Does the content provide original information, reporting, research, or analysis?" and "Are you mainly summarizing what others have to say without adding much value?" Give `--rivals` the pages that rank today: the test marks every paragraph that is mostly already on them, and lists the facts that appear only on yours.
 
 ## 4. Varied openings

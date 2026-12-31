@@ -17,6 +17,8 @@ export interface BotInfo {
   ua?: string;
   /** comes only when a person asks for a page: robots.txt on it does not decide whether you are in the search answers */
   onlyWhenAsked?: true;
+  /** a name for training whose line also decides whether this app may answer from your pages (g-extended-grounding) */
+  alsoAnswers?: string;
 }
 
 const MOZ = 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko';
@@ -35,7 +37,7 @@ export const BOTS: BotInfo[] = [
   { token: 'Amazonbot', company: 'Amazon', purpose: 'answers', label: 'Alexa and Rufus', ua: `${MOZ}; compatible; Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot)` },
   { token: 'GPTBot', company: 'OpenAI', purpose: 'training', label: 'ChatGPT training', ua: `${MOZ}); compatible; GPTBot/1.4; +https://openai.com/gptbot` },
   { token: 'ClaudeBot', company: 'Anthropic', purpose: 'training', label: 'Claude training', ua: `${MOZ}; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)` },
-  { token: 'Google-Extended', company: 'Google', purpose: 'training', label: 'Gemini training' },
+  { token: 'Google-Extended', company: 'Google', purpose: 'training', label: 'Gemini training', alsoAnswers: 'The Gemini app' },
   { token: 'Applebot-Extended', company: 'Apple', purpose: 'training', label: 'Apple AI training' },
   { token: 'meta-externalagent', company: 'Meta', purpose: 'training', label: 'Meta AI', ua: 'meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawlers)' },
   { token: 'CCBot', company: 'Common Crawl', purpose: 'training', label: 'Common Crawl (many AI models use it)', ua: 'CCBot/2.0 (https://commoncrawl.org/faq/)' },

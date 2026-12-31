@@ -1,0 +1,29 @@
+{
+  "shown_on_hacker_news": {
+    "from": "2026-12-01",
+    "to": "2026-12-30",
+    "posts": 5264,
+    "websites_of_their_own": 3014
+  },
+  "read_on": "2026-12-31",
+  "websites_that_answered": 2953,
+  "with_a_robots_file": 2358,
+  "keep_the_gemini_app_out": 152,
+  "of_those_through_cloudflares_own_lines": 110,
+  "of_those_let_every_ai_search_in": 136,
+  "use_the_shared_training_line": 5,
+  "keep_out": {
+    "Googlebot": 17,
+    "Bingbot": 17,
+    "OAI-SearchBot": 28,
+    "Claude-SearchBot": 28,
+    "PerplexityBot": 27,
+    "GPTBot": 178,
+    "ClaudeBot": 173,
+    "CCBot": 197,
+    "Google-Extended": 166,
+    "Applebot-Extended": 160,
+    "meta-externalagent": 180,
+    "Bytespider": 210
+  }
+}

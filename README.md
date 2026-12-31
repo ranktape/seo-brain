@@ -69,7 +69,7 @@ npx ranktape job "my traffic fell after the update"
 ```
 
 An AI answers from memory, and its memory of SEO is twenty years of blog posts. Every rule here
-carries the sentence it rests on and the page it stands on: `ranktape job drop --rules`. There are 331 of them, 269 from Google's own
+carries the sentence it rests on and the page it stands on: `ranktape job drop --rules`. There are 337 of them, 274 from Google's own
 pages. `ranktape week --rules` opens every page again, and a rule whose sentence is gone stops counting.
 
 ### When it wants to stop
@@ -111,6 +111,7 @@ The same command holds a few more, each on its own. [How they work, and how far 
 | What do people ask that no page answers yet? | `ranktape unanswered yoursite.com`. In a check by hand, 11 of 14 of its "nobody says" [were right](docs/tools.md#how-far-you-can-trust-nobody) |
 | Would an AI use my words in its answer? | `ranktape blind yoursite.com` takes the names off and lets an AI choose, ten times |
 | Can Google and the AI apps find, open and read my site? | `ranktape test yoursite.com` gives a score out of 100, every fix in order, and a PDF. On websites it had never seen, 9 of its 10 complaints [were right](studies/accuracy) |
+| Do I shut the Gemini app out without knowing it? | The same test says. [152 of 2,953 new websites](studies/gemini-door) did, and 136 of those let every other AI search in |
 | Is this draft worth publishing? | `ranktape write draft.md --query "…"` runs eleven tests, each with the line and the fix |
 | How many pages may I publish this week? | `ranktape pace` reads your git history and says a number |
 | Are my pages copies of each other? | `ranktape made yoursite.com` |

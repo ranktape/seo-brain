@@ -75,6 +75,8 @@ const CITED_FULL = { ...CITED, url: 'https://arxiv.org/html/2610.15033' };
 /** 252,000 trials on six AIs: two pages, one difference, names hidden, order swapped (SIGIR 2026). */
 const WHAT_CITED = { url: 'https://arxiv.org/abs/2605.25517', publisher: 'What Gets Cited (SIGIR 2026, arXiv)' };
 /** The sources found on 23 Dec 2026 for the checks that were waiting. */
+const D31 = { checked: '2026-12-31', expires: '2027-06-30' };
+const G_EXTENDED = { url: 'https://developers.google.com/crawling/docs/google-extended', publisher: G };
 const D23 = { checked: '2026-12-23', expires: '2027-06-23' };
 const MS_AI = { url: 'https://about.ads.microsoft.com/en/blog/post/october-2025/optimizing-your-content-for-inclusion-in-ai-search-answers', publisher: 'Microsoft Advertising (Bing)' };
 const GEO = { url: 'https://arxiv.org/html/2311.09735v3', publisher: 'GEO study (KDD 2024, arXiv)' };
@@ -324,6 +326,12 @@ export const CLAIMS: Claim[] = [
   // AI answers, in Google's words
   { id: 'g-spam-covers-ai', says: "Google's spam rules cover its AI answers too.", grade: 'A', topic: 'read', source: gs('essentials/spam-policies'), quote: 'attempting to manipulate generative AI responses in Google Search', ...D25 },
   { id: 'g-ai-switch', says: "Google's AI answers show a site only while its switch in Search Console is on.", grade: 'A', topic: 'read', source: AI_GUIDE, quote: 'a site must be included in Search generative AI features in Search Console to be eligible for display in generative AI features on Google Search', ...D25 },
+  { id: 'g-extended-grounding', says: 'Google-Extended is about more than training: it also decides whether the Gemini app may answer from your pages.', grade: 'A', topic: 'read', source: G_EXTENDED, quote: 'grounding (providing content from the Google Search index to the model at prompt time to improve factuality and relevancy) in those Google products, aside from Search', ...D31 },
+  { id: 'g-extended-not-search', says: 'Keeping Google-Extended out does not change your place in Google Search.', grade: 'A', topic: 'read', source: G_EXTENDED, quote: "Google-Extended doesn't impact a site's inclusion in Google Search nor is it used as a ranking signal in Google Search.", ...D31 },
+  { id: 'g-training-line', says: 'From early 2027 Google plans to read one shared line in robots.txt that says no to AI training.', grade: 'A', topic: 'read', source: G_EXTENDED, quote: 'Google intends to support the shared machine-readable training preference signal', ...D31 },
+  { id: 'g-training-line-gemini', says: 'If the shared line says no and Google-Extended is not named, Google plans to read it as a no to Google-Extended too.', grade: 'A', topic: 'read', source: { url: 'https://developers.google.com/search/blog/2026/10/ai-training-control', publisher: G }, quote: 'Google plans to interpret that as if the publisher had disallowed Google-Extended', ...D31 },
+  { id: 'g-robots-softer', says: 'When two rules in robots.txt disagree, Google follows the softer one.', grade: 'A', topic: 'read', source: { url: 'https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec', publisher: G }, quote: 'in case of conflicting rules, Google uses the least restrictive rule', ...D31 },
+  { id: 'cf-robots-lines', says: 'Cloudflare can put its own lines above your robots.txt.', grade: 'A', topic: 'read', source: { url: 'https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/', publisher: 'Cloudflare' }, quote: 'Cloudflare prepends managed directives and the Content Signals Policy to your robots.txt only when', ...D31 },
   { id: 'g-ai-starts-from-rank', says: "Google's AI Overviews start from the pages that already rank for the search.", grade: 'A', topic: 'read', source: gs('fundamentals/gen-ai-attribution-factuality'), quote: "the first step is to examine the ranked results returned to make sure they're relevant to the user's search query", ...D25 },
   { id: 'g-ai-only-you', says: 'Google: a page that sums up what others said adds nothing new. Write what only you know.', grade: 'A', topic: 'read', source: AI_GUIDE, quote: 'a summary of existing content simply restates information already available elsewhere', ...D25 },
   { id: 'g-ai-no-rewrite', says: 'Google: no need to write in a special way for its AI answers.', grade: 'A', topic: 'read', source: AI_GUIDE, quote: "You don't need to write in a specific way just for generative AI search.", ...D25 },
@@ -428,6 +436,7 @@ export const CHECK_SOURCES: Record<string, string[]> = {
   'found:alts': ['g-alt-text'],
   'found:depth': ['g-links-find-pages'],
   'read:ai-robots': ['openai-searchbot', 'openai-user-not-search', 'anthropic-searchbot', 'perplexity-bot'],
+  'read:gemini-app': ['g-extended-grounding', 'g-extended-not-search', 'g-training-line-gemini', 'g-robots-softer'],
   'read:ai-firewall': ['openai-searchbot', 'perplexity-bot'],
   'read:no-js': ['g-ssr'],
   'read:llms': ['g-ai-no-special-files'],

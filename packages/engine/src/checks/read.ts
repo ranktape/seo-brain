@@ -1,6 +1,7 @@
 import { aiFileFaults } from '../aifile';
 import { copyKeeper, countTo, lovableKind, LOVABLE_UPGRADE } from '../plaincopy';
 import { jsonLdCode } from '../places';
+import { byCloudflare, geminiDoor, trainingWish } from '../robots';
 import type { Check, PageFacts } from '../types';
 import { make, pathOf, plural, some, type Ctx } from './ctx';
 
@@ -30,7 +31,7 @@ export function readChecks(c: Ctx): Check[] {
     // them out is a choice, not a fault.
     const blockedAnswers = bots.filter((b) => b.bot.purpose !== 'training' && !b.bot.onlyWhenAsked && !b.allowed);
     const blockedAsked = bots.filter((b) => b.bot.onlyWhenAsked && !b.allowed);
-    const blockedTraining = bots.filter((b) => b.bot.purpose === 'training' && !b.allowed);
+    const blockedTraining = bots.filter((b) => b.bot.purpose === 'training' && !b.bot.alsoAnswers && !b.allowed);
     if (blockedAnswers.length) {
       const search = blockedAnswers.some((b) => b.bot.purpose === 'search');
       add('ai-robots', 5, 'fail', `Your robots.txt keeps out ${some(blockedAnswers.map((b) => b.bot.label), 4)}`, 'These crawlers fetch pages to answer people live. Blocked, you cannot be quoted or linked in their answers.', {
@@ -47,6 +48,28 @@ export function readChecks(c: Ctx): Check[] {
       });
     } else {
       add('ai-robots', 5, 'pass', 'Your robots.txt lets the AI search crawlers in', blockedAsked.length ? `You keep out ${blockedAsked.map((b) => b.bot.token).join(' and ')}, which only ${blockedAsked.length === 1 ? 'comes' : 'come'} when somebody asks for a page. That doesn't take you out of the answers.` : blockedTraining.length ? `You block ${blockedTraining.length} training crawlers, which is a fair choice and does not stop you being quoted in live answers.` : 'ChatGPT, Claude, Perplexity and others can all read you.');
+    }
+
+    // Google-Extended is two things under one name: training, and answers in the Gemini app. A robots.txt that shuts
+    // everybody out is said above.
+    const gemini = geminiDoor(crawl.robots);
+    if (gemini.door === 'open') {
+      add('gemini-app', 2, 'pass', 'The Gemini app may answer with your pages', crawl.robots && trainingWish(crawl.robots) === 'no' ? 'You say no to AI training with the shared line, and let Google-Extended in by name. Both are clear.' : 'Google-Extended decides that, and your robots.txt doesn’t keep it out.');
+    } else if (gemini.named || gemini.door === 'closing') {
+      const theirs = byCloudflare(crawl.robots);
+      const shut = gemini.door === 'shut';
+      add('gemini-app', 2, 'warn', shut ? 'The Gemini app can’t answer with your pages' : 'From 2027 your no to AI training shuts the Gemini app out too', shut ? 'Your robots.txt keeps out Google-Extended. That name isn’t only about training: Google also uses it to decide whether the Gemini app may answer from your pages. Google Search stays as it is.' : 'You say no with the new shared line. Google plans to read that as a no to Google-Extended too, and that name also decides whether the Gemini app may answer from your pages.', {
+        evidence: [{ url: `${crawl.origin}/robots.txt`, saw: `${shut ? 'Google-Extended: not allowed on /' : '__usage_ai-training: not allowed on /, and Google-Extended isn’t named'}${theirs ? ' (Cloudflare wrote some of these lines)' : ''}` }],
+        fix: {
+          what: 'Decide if you want to be in the Gemini app',
+          how: `To be in its answers, add these two lines to your own robots.txt.${shut && theirs ? ' They win over the ones Cloudflare puts above them: Google follows the softer rule.' : ''} They also let Google train on your pages, so it’s your choice. To stay out, change nothing.`,
+          code: { lang: 'text', file: places.robots, text: 'User-agent: Google-Extended\nAllow: /' },
+          effort: 'minutes',
+          speed: 'weeks',
+          who: 'agent',
+          impact: 1,
+        },
+      });
     }
 
     // AI crawlers: what the server really does

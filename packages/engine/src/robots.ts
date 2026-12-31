@@ -60,11 +60,8 @@ export function ruleMatches(rule: string, path: string): boolean {
   return path.indexOf(last, at) >= 0;
 }
 
-/** May this bot open this path? */
-export function allowed(robots: Robots, agent: string, path: string): boolean {
-  const name = agent.toLowerCase();
-  const named = robots.groups.filter((g) => g.agents.some((a) => a !== '*' && name.includes(a)));
-  const groups = named.length ? named : robots.groups.filter((g) => g.agents.includes('*'));
+/** What a set of groups says about a path: the longest rule decides, and the softer one wins a tie. */
+function decide(groups: Robots['groups'], path: string): boolean {
   let best: { allow: boolean; path: string } | null = null;
   for (const g of groups) {
     for (const r of g.rules) {
@@ -74,3 +71,37 @@ export function allowed(robots: Robots, agent: string, path: string): boolean {
   }
   return best ? best.allow : true;
 }
+
+/** May this bot open this path? */
+export function allowed(robots: Robots, agent: string, path: string): boolean {
+  const name = agent.toLowerCase();
+  const named = robots.groups.filter((g) => g.agents.some((a) => a !== '*' && name.includes(a)));
+  return decide(named.length ? named : robots.groups.filter((g) => g.agents.includes('*')), path);
+}
+
+/**
+ * The line all AI companies are meant to share: a group under this name says whether pages may train an AI. It is a draft
+ * of the IETF (draft-kelley-aipref-training-preference-signal), and Google plans to read it from early 2027. Its name is
+ * matched whole, and a group for everybody (`*`) says nothing about it.
+ */
+export const TRAINING_LINE = '__usage_ai-training';
+
+/** What the shared line says for this path. Null: the owner said nothing. */
+export function trainingWish(robots: Robots, path = '/'): 'yes' | 'no' | null {
+  const groups = robots.groups.filter((g) => g.agents.includes(TRAINING_LINE));
+  return groups.length ? (decide(groups, path) ? 'yes' : 'no') : null;
+}
+
+/**
+ * May the Gemini app answer from these pages? Google-Extended decides that, beside training. Nobody named it, and the
+ * shared line says no: Google plans to take that as a no to Google-Extended too, so the door closes in 2027.
+ */
+export function geminiDoor(robots: Robots | null, path = '/'): { door: 'open' | 'shut' | 'closing'; named: boolean } {
+  if (!robots) return { door: 'open', named: false };
+  const named = robots.groups.some((g) => g.agents.includes('google-extended'));
+  if (!allowed(robots, 'Google-Extended', path)) return { door: 'shut', named };
+  return { door: !named && trainingWish(robots, path) === 'no' ? 'closing' : 'open', named };
+}
+
+/** Did Cloudflare write part of this file? It puts its own lines above the owner's. */
+export const byCloudflare = (robots: Robots | null): boolean => /Cloudflare Managed/i.test(robots?.text ?? '');

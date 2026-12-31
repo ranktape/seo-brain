@@ -14,6 +14,7 @@ and ask which of the two has more of something. If that something doesn't matter
 | a better place in the AI's own list | 62.8 ±2.3 |
 | the question's words in a heading | 53.5 ±1.9 |
 | the question's words together in one passage | 53.3 ±2.1 |
+| more links to other websites | 52.1 ±2.2 |
 | a table | 51.9 ±1.5 |
 | the question's words in its title | 51.8 ±1.8 |
 | a list | 51.7 ±1.5 |
@@ -35,6 +36,11 @@ that says so. What helps most is being found high up, and that is ordinary SEO.
 **A page doesn't have to work without JavaScript to be quoted here.** Pages with no words before their scripts run were
 quoted 46% of the time, the others 54%. That is this AI, which has its own way of reading pages. Others open them the way
 they arrive.
+
+**Linking out is a coin, or a hair better.** Links to other websites, in the page's own words and without social buttons:
+the quoted page had more of them in 52.1 of 100 pairs, ±2.2. Asked another way, whether a page has three such links or more,
+it is 52.3 ±1.7. (Counted on 31 December 2026, on the same saved pages. "More links" above counts every full address on the
+page, the menu and its own pages too.)
 
 ## So we tried it instead of guessing
 
@@ -66,7 +72,8 @@ engine goes back to [GEO](https://arxiv.org/abs/2311.09735) (Aggarwal et al., KD
    which ones, so you get the same. `questions.ts`
 3. **Each page was opened once**, on 26 December 2026, robots.txt first, one at a time from a website, never again after a
    refusal. 4,275 had words in their HTML. `read.ts`
-4. **Counted with the engine's own code**, the same that cuts your page into passages. `count.ts`
+4. **Counted with the engine's own code**, the same that cuts your page into passages. `count.ts`. The numbers are from the
+   engine as it was that day. Today's reads 23 of the 4,275 pages as too short to count, and moves no number by more than 0.5.
 5. **The blind rounds** with Claude Haiku 5.5, no tools, no memory. `taste.ts`
 
 ± is where 95 of 100 such studies would land. The numbers are in [`counts.json`](counts.json).

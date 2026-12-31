@@ -243,14 +243,16 @@ const HAS_NUMBER = /\d|\b(free|zero|one|two|three|four|five|six|seven|eight|nine
 function answerFirst(blocks: Block[], query?: string): TestResult {
   const findings: Finding[] = [];
   let targets = 0;
-  const check = (para: Block, asked: string, label: string) => {
+  const check = (para: Block, asked: string, label: string, rows: Block[] = []) => {
     targets++;
-    const first = sentencesOf(para.text)[0] ?? '';
-    const n = countWords(first);
+    // A table or a list right under its heading is the answer: its rows are read together, never its first cell alone.
+    const listed = rows.length > 1;
+    const first = listed ? rows.map((r) => r.text).join(' ') : (sentencesOf(para.text)[0] ?? '');
+    const n = listed ? 0 : countWords(first);
     const reasons: string[] = [];
     if (WARMUP.test(unmark(first))) reasons.push('it warms up instead of answering');
     if (n > 30) reasons.push(`its first sentence is ${n} words`);
-    if (asked && ASKS_FOR_A_NUMBER.test(asked) && !HAS_NUMBER.test(unmark(first))) reasons.push(`"${clip(asked, 60)}" asks for a number and the first sentence has none`);
+    if (asked && ASKS_FOR_A_NUMBER.test(asked) && !HAS_NUMBER.test(unmark(first))) reasons.push(`"${clip(asked, 60)}" asks for a number and ${listed ? 'nothing in the list under it is one' : 'the first sentence has none'}`);
     if (reasons.length) findings.push({ line: para.line, quote: clip(first), fix: `Open ${label} with the answer itself: ${reasons.join('; ')}.` });
   };
   const firstPara = blocks.findIndex((b) => b.kind === 'para' && b.part !== 'cell');
@@ -259,7 +261,9 @@ function answerFirst(blocks: Block[], query?: string): TestResult {
     if (b.kind !== 'heading') return;
     const isQuestion = b.text.trim().endsWith('?') || (QUESTION_WORD.test(b.text) && words(b.text).length >= 3 && !/^(what|how) (we|i|you|it|this|they)\b/i.test(b.text));
     const next = blocks[i + 1];
-    if (isQuestion && next?.kind === 'para' && i + 1 !== firstPara) check(next, b.text, `"${clip(b.text, 50)}"`);
+    let end = i + 1;
+    while (blocks[end]?.kind === 'para' && blocks[end]!.part) end++;
+    if (isQuestion && next?.kind === 'para' && i + 1 !== firstPara) check(next, b.text, `"${clip(b.text, 50)}"`, blocks.slice(i + 1, end));
   });
   return {
     id: 'answer',

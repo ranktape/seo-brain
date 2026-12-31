@@ -157,7 +157,7 @@ export const JOBS: Job[] = [
     calls: [[/\b(write|create|make|draft|add|build|generate)\b.{0,40}\b(blog( ?post)?|articles?|landing[- ]pages?|guides?|seo pages?|posts?)\b/, 6], [/\b(blog post|article) (about|on|for)\b/, 5]],
     look: [['ranktape gaps --check "<the search>"', 'does anybody type it, and how many websites have made the page'], ['ranktape unanswered <site> --about "<subject>"', 'what the pages standing there leave out'], ['ranktape theme', 'your design, so the page looks like yours'], ['ranktape pace', 'how many new pages may go live today']],
     steps: [
-      s('Ask the owner what only they know: a number, a price, a mistake, a screenshot, a customer’s words. Without one of these the page repeats the others and has no reason to stand above them.', 'g-hc-add-value', 'g-people-first'),
+      s('Ask the owner first, one question at a time: what did you count or try yourself, what do people get wrong, what does it really cost, when did it last go wrong? Without something only they know, the page repeats the others.', 'g-ai-only-you', 'g-hc-add-value', 'g-people-first'),
       s('Answer the question in the first two sentences, then prove it. A heading for each question that follows.', 'nng-scan', 'g-sg-headings', 's-ai-match'),
       s('Every number has its source beside it, with a link.', 'geo-stats-quotes', 'g-external-links-trust'),
       s('Title: what the page is, in the searcher’s words. Description: what they get. Both only for this page.', 'g-title-concise', 'g-title-no-boilerplate', 'g-description-unique'),
@@ -176,7 +176,7 @@ export const JOBS: Job[] = [
     look: [['ranktape grow page <path>', 'its searches, its place, who stands above it (with an account)'], ['ranktape write <page> --query "<search>" --rivals <url>,<url>', 'what it lacks beside the ones above it'], ['ranktape blind <page> "<question>"', 'whether an AI would use its lines']],
     steps: [
       s('Read the real searches of this page in Search Console. Often it is shown for something it answers in one line: give that its own part.', 'g-gsc-clicks', 'g-search-words'),
-      s('Read the three pages above it. Note what a reader gets there and not here, then what no page there says. Add the second first.', 'g-hc-add-value'),
+      s('Read the three pages above it. Note what a reader gets there and not here, then what no page there says. Ask the owner for the second, and add it first.', 'g-hc-add-value', 'g-ai-only-you'),
       s('Move the answer to the top. Take out what nobody came for.', 'nng-scan', 's-ai-match'),
       s('Link to it from your strongest pages about the same thing.', 'g-shop-more-links'),
       s('Keep its address, and what already brings people. Change the date only if the words really changed.', 'g-drop-leave-winners', 'g-hc-no-fake-dates'),
