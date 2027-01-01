@@ -1,4 +1,4 @@
-import { DP_DAYS, dpOf, grown, inAll, nextMark, type People, type Performance, type Way } from './performance';
+import { DP_DAYS, dpOf, grown, inAll, nextMark, type People, type Performance, type Way, weekOf } from './performance';
 
 /**
  * Domain Performance from a server's own log file, for somebody who counts nothing yet. Nothing leaves the computer.
@@ -144,13 +144,16 @@ export class LogCount {
     // A log that starts at 10:00 and ends at 09:59 four weeks later is four weeks.
     const half = Math.min(DP_DAYS, Math.floor((old / DAY + 0.05) / 14) * 7);
     const [now, before] = half ? [this.window(this.last, half), this.window(this.last - half * DAY, half)] : [];
+    const grew = now && before && inAll(before) > 0 ? { ...grown(before, now), days: half, from: dpOf(inAll(before)), before: inAll(before) } : null;
+    const weekAgo = old / DAY + 0.05 >= 7 + DP_DAYS ? inAll(this.window(this.last - 7 * DAY, DP_DAYS)) : 0;
     return {
       dp: dpOf(people),
       people,
       ways,
       days: this.read ? Math.min(DP_DAYS, Math.max(1, Math.ceil(old / DAY - 0.05))) : 0,
       next: nextMark(people),
-      grown: now && before && inAll(before) > 0 ? { ...grown(before, now), days: half, from: dpOf(inAll(before)), before: inAll(before) } : null,
+      grown: grew,
+      week: weekAgo ? { days: 7, ...weekOf(weekAgo, people) } : grew && { days: grew.days, from: grew.from, points: grew.points, sure: grew.sure },
       line: [],
     };
   }

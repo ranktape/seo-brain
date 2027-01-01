@@ -66,6 +66,14 @@ export function grown(before: People, now: People): Grown {
   return { points, parts: rounded(parts, points), sure: Math.abs(inAll(now) - inAll(before)) > 2 * Math.sqrt(inAll(now) + inAll(before)) };
 }
 
+/**
+ * The same number a week apart. The two 28 days share three weeks, so only the newest week and the one that fell out at the end
+ * can make a difference: about half of all the people in them, and chance is measured on those.
+ */
+export function weekOf(before: number, now: number): { from: number; points: number; sure: boolean } {
+  return { from: dpOf(before), points: one(dpOf(now) - dpOf(before)), sure: Math.abs(now - before) > Math.sqrt(now + before) };
+}
+
 /** Each part to a tenth, and still adding up to the whole: what rounding leaves over goes to those it cut most. */
 function rounded<P extends { points: number }>(parts: P[], whole: number): P[] {
   const tenths = parts.map((p) => Math.floor(p.points * 10 + 1e-9));
@@ -104,6 +112,11 @@ export interface Performance {
   next: { dp: number; people: number };
   /** against as many days just before, always whole weeks; null until two weeks are counted */
   grown: (Grown & { days: number; from: number; before: number }) | null;
+  /**
+   * How far it moved in a week: DP a week ago (`from`), and the points since. While there aren't two whole 28 days a week apart,
+   * the last `days` against as many before them. Null until two weeks are counted. `sure`: more than chance alone makes.
+   */
+  week: { days: number; from: number; points: number; sure: boolean } | null;
   /** a point a week, oldest first, the last one now. Only whole 28 days: a website's first weeks fill up, and that isn't growth. */
   line: Array<{ at: number; dp: number; people: number }>;
 }
