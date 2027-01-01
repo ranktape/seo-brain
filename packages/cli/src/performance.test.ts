@@ -32,7 +32,7 @@ describe('ranktape dp', () => {
 
   test('a move that chance alone could make shows no points anywhere', () => {
     const now = { search: 41, ai: 1, links: 23, name: 201 };
-    const lines = performanceLines({ dp: 24.2, people: 266, ways: now, days: 28, next: { dp: 30, people: 1_000 }, grown: { ...grown({ search: 41, ai: 1, links: 23, name: 230 }, now), days: 28, from: 24.7, before: 295 }, line: [] }).join('\n');
+    const lines = performanceLines({ dp: 24.2, people: 266, ways: now, days: 28, next: { dp: 30, people: 1_000 }, grown: { ...grown({ search: 41, ai: 1, links: 23, name: 230 }, now), days: 28, from: 24.7, before: 295 }, week: null, line: [] }).join('\n');
     expect(lines).toContain('266 people in 28 days. No clear change yet.');
     expect(lines).toContain('By name');
     expect(lines).not.toMatch(/[+−]\d/);

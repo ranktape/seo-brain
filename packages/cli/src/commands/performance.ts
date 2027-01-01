@@ -48,7 +48,7 @@ const number = (a: Args, name: string): number | null => {
 /** From two numbers you already have, from any tool: the people of the last 28 days, and of the 28 before. */
 function fromNumbers(people: number, before: number | null): Performance {
   const only = (x: number) => ({ search: 0, ai: 0, links: 0, name: x });
-  return { dp: dpOf(people), people, ways: only(people), days: 28, next: nextMark(people), grown: before ? { ...grown(only(before), only(people)), days: 28, from: dpOf(before), before } : null, line: [] };
+  return { dp: dpOf(people), people, ways: only(people), days: 28, next: nextMark(people), grown: before ? { ...grown(only(before), only(people)), days: 28, from: dpOf(before), before } : null, week: null, line: [] };
 }
 
 async function fromLogs(files: string[], own: string): Promise<{ p: Performance; count: LogCount }> {
