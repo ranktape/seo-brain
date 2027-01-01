@@ -30,7 +30,7 @@ for (const name of ['seo-brain', 'ranktape-grow']) {
   cpSync(join(repo, 'skills', name), join(repo, 'brain/skills', name), { recursive: true });
 }
 // NOTICE is the credit owed to the fonts and icons we use. Our own code is private, so it carries no open-source licence.
-for (const f of ['NOTICE']) {
-  if (existsSync(join(repo, f))) cpSync(join(repo, f), join(root, f));
-}
+// In the open repo the root's notice is about the whole product, and the one for these parts stands beside the engine.
+const notice = [join(repo, 'packages/engine/NOTICE'), join(repo, 'NOTICE')].find((f) => existsSync(f));
+if (notice) cpSync(notice, join(root, 'NOTICE'));
 console.log(`Built ${file}`);
