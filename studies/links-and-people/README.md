@@ -6,7 +6,7 @@ be held against the truth.
 **Three times in four, yes. One time in four, no.** Of 287 pairs of websites where one had at least twice as many people, the one
 with the stronger links had fewer of them in 70 (24%).
 
-| A website | Links to it | Strength of its links, of 100 | People in 28 days | [Domain Performance](../../README.md#is-your-domain-growing) |
+| A website | Links to it | Strength of its links, of 100 | People in 28 days | [Domain Performance](../../docs/tools.md#is-your-domain-growing) |
 | --- | --- | --- | --- | --- |
 | a personal blog | 127 | 40.5 | 333 | 25.2 |
 | a library’s book finder | 16 | 12.7 | 2,061 | 33.1 |
