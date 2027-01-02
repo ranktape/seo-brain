@@ -4,7 +4,7 @@ A link from a site people trust tells search engines and AI tools that yours is 
 
 ## Where links should point
 
-At the pages that make money: the home page, pricing, product and comparison pages. A link to a blog post that never leads to a sale builds little. If a guide earns links, link from it to the money page (Bet: from the founder's experience across many sites; not a published study).
+At the pages that make money: the home page, pricing, product and comparison pages. A link to a blog post that never leads to a sale builds little. If a guide earns links, link from it to the money page (Bet: from our own experience, not a published study).
 
 Keep it up. A burst of links in one month, then nothing, looks bought and builds nothing lasting. Plan for every month of a year (Bet).
 
