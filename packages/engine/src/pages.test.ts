@@ -550,9 +550,9 @@ describe('the words a page is looked up by', () => {
 
   test('else the first thing the heading says, never a phrase cut off in the middle', () => {
     expect(topic({ h1: 'Copy paste app for PC that remembers everything you copy', title: '' }, '/pc')).toBe('Copy paste app for PC');
-    expect(topic({ h1: 'How ClipTen works. Two moves, ten clips.', title: '' }, '/how')).toBe('How ClipTen works');
-    expect(topic({ h1: 'Maccy for Windows? Try ClipTen.', title: '' }, '/maccy')).toBe('Maccy for Windows');
-    expect(topic({ h1: '', title: 'Privacy: your clipboard stays on your computer | ClipTen' }, '/privacy')).toBe('your clipboard stays on your computer');
+    expect(topic({ h1: 'How ClipFen works. Two moves, ten clips.', title: '' }, '/how')).toBe('How ClipFen works');
+    expect(topic({ h1: 'Maccy for Windows? Try ClipFen.', title: '' }, '/maccy')).toBe('Maccy for Windows');
+    expect(topic({ h1: '', title: 'Privacy: your clipboard stays on your computer | ClipFen' }, '/privacy')).toBe('your clipboard stays on your computer');
     expect(topic({ h1: 'Pricing', title: '' }, '/pricing')).toBe('Pricing');
   });
 

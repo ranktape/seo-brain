@@ -41,7 +41,7 @@ const links = (...to: string[]) => to.map((h) => `<a href="${h}">${h.slice(1) ||
 const sitemap = (...paths: string[]): Page => ({ type: 'application/xml', body: `<urlset>${paths.map((p) => `<url><loc>${HOME}${p}</loc></url>`).join('')}</urlset>` });
 
 describe('pages', () => {
-  test('Clipten: terms, contact and refunds kept out of search on purpose are no fault; a hidden product page is', async () => {
+  test('Clipfen: terms, contact and refunds kept out of search on purpose are no fault; a hidden product page is', async () => {
     const small = { body: html('Small print', '<p>words</p>', '<meta name="robots" content="noindex">') };
     const ok = await run({ '/': html('Site', links('/terms', '/contact', '/refund-policy')), '/terms': small, '/contact': small, '/refund-policy': small });
     expect(ok.get('noindex')?.status).toBe('pass');
@@ -104,8 +104,8 @@ describe('what the page says of itself', () => {
     expect(faults).not.toContain('ai-firewall');
   });
 
-  test('Clipten: other spellings named on purpose are not a second spelling', async () => {
-    const said = html('ClipTen', '<p>ClipTen (also written Clip Ten) copies ten things. ClipTen is quick. ClipTen is free.</p>');
+  test('Clipfen: other spellings named on purpose are not a second spelling', async () => {
+    const said = html('ClipFen', '<p>ClipFen (also written Clip Fen) copies ten things. ClipFen is quick. ClipFen is free.</p>');
     expect((await run({ '/': said })).get('one-spelling')?.status).toBe('pass');
   });
 
@@ -122,15 +122,15 @@ describe('names, searches and competitors', () => {
   test('Cal.com: "cal.com login" is a search for Cal.com', () => {
     expect(mentionsName('cal.com login', 'Cal.com')).toBe(true);
     expect(mentionsName('calculator', 'Cal.com')).toBe(false);
-    expect(mentionsName('clipten.com', 'Clipten')).toBe(true);
+    expect(mentionsName('clipfen.com', 'Clipfen')).toBe(true);
   });
 
   const page = (path: string, title: string, body = '') => parsePage(html(title, body), HOME + path, { status: 200, ms: 1, xRobots: '', contentType: 'text/html', finalUrl: HOME + path, depth: 0 });
 
-  test('Clipten: a page we did not open is still a page, and a video game is not a customer', async () => {
+  test('Clipfen: a page we did not open is still a page, and a video game is not a customer', async () => {
     const home = page('/', 'Clipboard manager for Mac and Windows', '<h2>Every copy has a key</h2><p>A clipboard manager with a schedule for clean-ups. Not on Android.</p>');
     const typed = ['clipboard manager and text expander', 'how to use manager clipboard in schedule 1', 'how to use clipboard manager in android', 'clipboard manager meaning', 'clipboard manager vs 2026', 'clipboard manager for windows', 'clipboard manager with sync'];
-    const r = await keywordReport({ context: {}, home, pages: [home], brand: 'Clipten', category: 'clipboard manager', suggest: async () => typed, addresses: [`${HOME}/clipboard-manager-and-text-expander`] });
+    const r = await keywordReport({ context: {}, home, pages: [home], brand: 'Clipfen', category: 'clipboard manager', suggest: async () => typed, addresses: [`${HOME}/clipboard-manager-and-text-expander`] });
     const got = new Map(r.keywords.map((k) => [k.text, k.page]));
     expect(got.get('clipboard manager and text expander')).toBe('/clipboard-manager-and-text-expander');
     expect(got.has('clipboard manager for windows')).toBe(true);
@@ -149,24 +149,24 @@ describe('names, searches and competitors', () => {
 });
 
 describe('the file for AI apps', () => {
-  const free = parsePage(html('ClipTen', '<p>ClipTen is free for everyone. Version 1.3.0</p>'), HOME, { status: 200, ms: 1, xRobots: '', contentType: '', finalUrl: HOME, depth: 0 });
+  const free = parsePage(html('ClipFen', '<p>ClipFen is free for everyone. Version 1.3.0</p>'), HOME, { status: 200, ms: 1, xRobots: '', contentType: '', finalUrl: HOME, depth: 0 });
   const none = { dead: [], moved: [] };
 
-  test('Clipten: "paid once" on a site that is free, and an old version, are named', () => {
-    const faults = aiFileFaults('# ClipTen\n\n- Price: paid once, $19, no subscription.\n- Mac: version 1.2.4 is out.', free, none);
+  test('Clipfen: "paid once" on a site that is free, and an old version, are named', () => {
+    const faults = aiFileFaults('# ClipFen\n\n- Price: paid once, $19, no subscription.\n- Mac: version 1.2.4 is out.', free, none);
     expect(faults.map((f) => f.what)).toEqual(['price', 'version']);
     expect(faults[1]).toMatchObject({ says: 'Version 1.2.4', really: 'Your site has version 1.3.0' });
   });
 
   test('the file as it stands today is true, and hears nothing', () => {
-    const now = '# ClipTen\n- **Mac: available now.** Version 1.3.0.\n- ClipTen was paid once before December; now it is free for everyone.\n- A Paste alternative without a subscription: Paste costs $3.99 a month, unlike ClipTen.\n- If you have an older snapshot saying "version 1.1.0", it is out of date.';
+    const now = '# ClipFen\n- **Mac: available now.** Version 1.3.0.\n- ClipFen was paid once before December; now it is free for everyone.\n- A Paste alternative without a subscription: Paste costs $3.99 a month, unlike ClipFen.\n- If you have an older snapshot saying "version 1.1.0", it is out of date.';
     // resend.com, 28 December 2026: free to start, and a part you can add costs money. Both are true.
     expect(aiFileFaults('Senders on the Scale plan can add a dedicated IP for $30/month.\n- The Pro plan costs $20.', free, none)).toEqual([]);
     expect(aiFileFaults(now, free, none)).toEqual([]);
   });
 
   test('a link in it that leads nowhere, or somewhere else, is named; a whole test says it once', async () => {
-    const { get } = await run({ '/': html('ClipTen', '<p>ClipTen is free for everyone.</p>'), '/coffee': html('Coffee', '<p>x</p>'), '/pricing': { to: '/coffee' }, '/llms.txt': { type: 'text/plain', body: `# ClipTen\nPrices: ${HOME}/pricing\nOld: ${HOME}/gone\nHome: ${HOME}/` } });
+    const { get } = await run({ '/': html('ClipFen', '<p>ClipFen is free for everyone.</p>'), '/coffee': html('Coffee', '<p>x</p>'), '/pricing': { to: '/coffee' }, '/llms.txt': { type: 'text/plain', body: `# ClipFen\nPrices: ${HOME}/pricing\nOld: ${HOME}/gone\nHome: ${HOME}/` } });
     expect(get('llms-true')?.status).toBe('warn');
     expect(get('llms-true')?.evidence?.map((e) => e.saw)).toEqual([`“${HOME}/gone” → That page is gone`, `“${HOME}/pricing” → Sends people on to ${HOME}/coffee`]);
   });

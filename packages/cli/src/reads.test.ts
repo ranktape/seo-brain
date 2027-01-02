@@ -26,7 +26,7 @@ describe('seeing AI reads: the file on the site', () => {
     expect(p.content).toContain('context.waitUntil');
   });
 
-  test('a website kept in a folder of the repo (ClipTen keeps it in site/) gets the file there', () => {
+  test('a website kept in a folder of the repo (ClipFen keeps it in site/) gets the file there', () => {
     const dir = project({ 'site/vercel.json': '{}', 'site/index.html': '<html></html>', 'scripts/deploy.js': '', 'supabase/config.toml': '' });
     const p = planReads(dir, T);
     expect(p.platform).toBe('Vercel');

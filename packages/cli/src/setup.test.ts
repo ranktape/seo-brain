@@ -8,7 +8,7 @@ import { createWebhook, detectPayments, findCheckoutCode, findKey, KEY_REF, keyc
 import { findDeployCommand, guessDomain, scanProject } from './plan';
 import { cliLine, connectLine, downloadedFrom, rememberCli } from './project';
 
-const T: TagInfo = { src: 'https://omh.example.com/js/omh.js', site: 'clipten.com' };
+const T: TagInfo = { src: 'https://omh.example.com/js/omh.js', site: 'clipfen.com' };
 const ORIGIN = 'https://omh.example.com';
 const TAG = tagFor(T);
 
@@ -132,7 +132,7 @@ describe('where the tag goes', () => {
   });
 
   test('an old address gets updated, not added again', () => {
-    const old = '<script defer src="http://localhost:3300/js/omh.js" data-site="clipten.com"></script>';
+    const old = '<script defer src="http://localhost:3300/js/omh.js" data-site="clipfen.com"></script>';
     const plan = planInstall(project({ 'index.html': `<head>\n  ${old}\n</head>` }), T);
     expect(plan.changes).toHaveLength(1);
     expect(plan.changes[0]!.what).toContain('Updated');
@@ -165,7 +165,7 @@ describe('security headers', () => {
     expect(allowInPolicy("img-src 'self'", ORIGIN)).toBe("img-src 'self'");
   });
 
-  test('changes vercel.json without breaking it, as on clipten.com', () => {
+  test('changes vercel.json without breaking it, as on clipfen.com', () => {
     const before = JSON.stringify({ headers: [{ source: '/(.*)', headers: [{ key: 'Content-Security-Policy', value: "default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self'" }, { key: 'X-Frame-Options', value: 'DENY' }] }] }, null, 2);
     const plan = planInstall(project({ 'index.html': '<head></head>', 'vercel.json': before }), T);
     const change = plan.changes.find((c) => c.file === 'vercel.json')!;
@@ -340,7 +340,7 @@ describe('reading the project', () => {
   });
 
   test('sees a payment company called directly, with no library and the key kept at the host', () => {
-    // How clipten.com does it: plain fetch() to Dodo, the key only in Vercel and Supabase settings.
+    // How clipfen.com does it: plain fetch() to Dodo, the key only in Vercel and Supabase settings.
     const dir = project({
       'scripts/dodo.js': 'const BASE = TEST ? "https://test.dodopayments.com" : "https://live.dodopayments.com";\n',
       'supabase/functions/webhook/index.ts': 'const key = Deno.env.get("RAZORPAY_KEY_SECRET");\n',
@@ -405,20 +405,20 @@ describe('reading the project', () => {
 });
 
 describe('before signing in: what setup would do', () => {
-  const clipten = () =>
+  const clipfen = () =>
     project({
-      'CLAUDE.md': '# ClipTen\n- site/ — clipten.com (Vercel; deploy with `node scripts/deploy.js`). supabase/ — accounts.\n',
-      'site/index.html': '<html>\n  <head>\n    <title>ClipTen</title>\n  </head>\n</html>\n',
+      'CLAUDE.md': '# ClipFen\n- site/ — clipfen.com (Vercel; deploy with `node scripts/deploy.js`). supabase/ — accounts.\n',
+      'site/index.html': '<html>\n  <head>\n    <title>ClipFen</title>\n  </head>\n</html>\n',
       'site/about.html': '<html>\n  <head>\n    <title>About</title>\n  </head>\n</html>\n',
       'site/vercel.json': JSON.stringify({ headers: [{ source: '/(.*)', headers: [{ key: 'Content-Security-Policy', value: "default-src 'self'; script-src 'self'; connect-src 'self'" }] }] }, null, 2),
       'site/api/checkout.js': 'const r = await fetch("https://live.dodopayments.com/checkouts", { method: "POST" });\n',
       'scripts/deploy.js': 'console.log("deploy")\n',
-      'ranktape.json': '{ "url": "clipten.com", "keys": { "dodo": "keychain:clipten@clipten-dodo-live" } }\n',
+      'ranktape.json': '{ "url": "clipfen.com", "keys": { "dodo": "keychain:clipfen@clipfen-dodo-live" } }\n',
     });
 
   test('the scan: pages, the security header, payments, and how it deploys', () => {
-    const dir = clipten();
-    const scan = scanProject(dir, `${ORIGIN}/js/omh.js`, 'clipten.com');
+    const dir = clipfen();
+    const scan = scanProject(dir, `${ORIGIN}/js/omh.js`, 'clipfen.com');
     expect(scan.pages).toBe(2);
     expect(scan.csp).toEqual(['site/vercel.json']);
     expect(scan.payments).toEqual([{ id: 'dodo', key: true, checkout: undefined }]);
@@ -437,18 +437,18 @@ describe('before signing in: what setup would do', () => {
   });
 
   test('which website this folder is, from what the project already says', () => {
-    expect(guessDomain(project({ CNAME: 'www.clipten.com\n' }))).toBe('clipten.com');
+    expect(guessDomain(project({ CNAME: 'www.clipfen.com\n' }))).toBe('clipfen.com');
     expect(guessDomain(project({ 'package.json': JSON.stringify({ homepage: 'https://shop.example.io/' }) }))).toBe('shop.example.io');
     expect(guessDomain(project({ '.env': 'NEXT_PUBLIC_SITE_URL=https://acme.dev\n' }))).toBe('acme.dev');
     expect(guessDomain(project({ 'astro.config.mjs': "export default defineConfig({ site: 'https://blog.acme.dev' })" }))).toBe('blog.acme.dev');
-    expect(guessDomain(project({ 'site/index.html': '<link rel="canonical" href="https://clipten.com/">' }))).toBe('clipten.com');
+    expect(guessDomain(project({ 'site/index.html': '<link rel="canonical" href="https://clipfen.com/">' }))).toBe('clipfen.com');
     // Not a website: localhost, example domains.
     expect(guessDomain(project({ '.env': 'SITE_URL=http://localhost:3000\n', CNAME: 'example.com' }))).toBeUndefined();
   });
 
   test('where a key is kept: only plain names, read without a shell', () => {
-    expect(keyRefFor(clipten(), 'dodo')).toBe('keychain:clipten@clipten-dodo-live');
-    expect(KEY_REF.test('keychain:clipten-dodo-live')).toBe(true);
+    expect(keyRefFor(clipfen(), 'dodo')).toBe('keychain:clipfen@clipfen-dodo-live');
+    expect(KEY_REF.test('keychain:clipfen-dodo-live')).toBe(true);
     expect(KEY_REF.test('op://Private/Dodo/credential')).toBe(true);
     expect(KEY_REF.test('keychain:x; rm -rf ~')).toBe(false);
     expect(KEY_REF.test('op://a/b/c $(whoami)')).toBe(false);
@@ -469,7 +469,7 @@ describe('pages sealed on purpose', () => {
     expect(allowInPolicy(SEALED, ORIGIN)).toBe(SEALED);
   });
 
-  test('like ClipTen: the in-app panel and its header are left alone, the public pages get the tag', () => {
+  test('like ClipFen: the in-app panel and its header are left alone, the public pages get the tag', () => {
     const dir = project({
       'site/index.html': page(),
       'site/pricing.html': page(),
@@ -506,11 +506,11 @@ test('where a sale starts: the app\'s own checkout call first, not a setup scrip
 
 test('a key the project keeps in the Keychain: found from its own scripts, live first, only if the item exists', () => {
   const dir = project({
-    'scripts/dodo-setup.js': 'function keychain(service) {\n  return execFileSync("security", ["find-generic-password", "-a", "clipten", "-s", service, "-w"]);\n}\nconst service = LIVE ? "clipten-dodo-live" : REVIEW ? "clipten-dodo-test" : "";\n',
+    'scripts/dodo-setup.js': 'function keychain(service) {\n  return execFileSync("security", ["find-generic-password", "-a", "clipfen", "-s", service, "-w"]);\n}\nconst service = LIVE ? "clipfen-dodo-live" : REVIEW ? "clipfen-dodo-test" : "";\n',
   });
-  const items = new Set(['clipten@clipten-dodo-live', 'clipten@clipten-dodo-test']);
-  expect(keychainItemFor(dir, 'dodo', (a, n) => items.has(`${a}@${n}`))).toBe('keychain:clipten@clipten-dodo-live');
-  expect(keychainItemFor(dir, 'dodo', (a, n) => n === 'clipten-dodo-test')).toBe('keychain:clipten@clipten-dodo-test');
+  const items = new Set(['clipfen@clipfen-dodo-live', 'clipfen@clipfen-dodo-test']);
+  expect(keychainItemFor(dir, 'dodo', (a, n) => items.has(`${a}@${n}`))).toBe('keychain:clipfen@clipfen-dodo-live');
+  expect(keychainItemFor(dir, 'dodo', (a, n) => n === 'clipfen-dodo-test')).toBe('keychain:clipfen@clipfen-dodo-test');
   expect(keychainItemFor(dir, 'dodo', () => false)).toBeUndefined();
   expect(keychainItemFor(dir, 'stripe', () => true)).toBeUndefined();
 });

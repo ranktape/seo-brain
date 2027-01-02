@@ -6,10 +6,10 @@ const plain = (lines: string[]) => lines.map((l) => l.replace(/\u001b\[[0-9;]*m/
 
 const sheet = (over: Partial<RunSheet> = {}): RunSheet => ({
   run: 'r1',
-  site: 'clipten.com',
-  owner: 'The owner of clipten.com pressed Run in RankTape and sees each result there the moment it arrives.',
+  site: 'clipfen.com',
+  owner: 'The owner of clipfen.com pressed Run in RankTape and sees each result there the moment it arrives.',
   jobs: [
-    { job: 'google', title: "Google's numbers", how: 'Only if you have a tool that reads Google Search Console for clipten.com: …', left: [], done: 0, of: 1 },
+    { job: 'google', title: "Google's numbers", how: 'Only if you have a tool that reads Google Search Console for clipfen.com: …', left: [], done: 0, of: 1 },
     { job: 'searches', title: 'Where the site stands', how: 'For each one: search the web for it exactly as written…', left: ['copyq alternative', 'clipboard manager for mac'], done: 1, of: 3 },
     { job: 'questions', title: 'What AI answers say', how: 'For each one: answer it the way you would for a buyer…', left: [], done: 2, of: 2 },
   ],
@@ -21,11 +21,11 @@ const sheet = (over: Partial<RunSheet> = {}): RunSheet => ({
 describe('ranktape run, as an AI reads it in a terminal', () => {
   test('what is left is listed under how to send it; a job with nothing left takes one line', () => {
     expect(plain(runLines(sheet()))).toEqual([
-      'Run for clipten.com',
-      'The owner of clipten.com pressed Run in RankTape and sees each result there the moment it arrives.',
+      'Run for clipfen.com',
+      'The owner of clipfen.com pressed Run in RankTape and sees each result there the moment it arrives.',
       '',
       "Google's numbers",
-      '  Only if you have a tool that reads Google Search Console for clipten.com: …',
+      '  Only if you have a tool that reads Google Search Console for clipfen.com: …',
       '',
       'Where the site stands  1 of 3 sent',
       '  For each one: search the web for it exactly as written…',
@@ -50,8 +50,8 @@ describe('ranktape run, as an AI reads it in a terminal', () => {
       then: 'Nothing is left. Tell the owner what came back in two or three lines, in plain words.',
     });
     expect(plain(runLines(done))).toEqual([
-      'Run for clipten.com',
-      'The owner of clipten.com pressed Run in RankTape and sees each result there the moment it arrives.',
+      'Run for clipfen.com',
+      'The owner of clipfen.com pressed Run in RankTape and sees each result there the moment it arrives.',
       '',
       'Where the site stands  3 of 3 sent',
       '  All sent.',
@@ -74,8 +74,8 @@ describe('ranktape run, as an AI reads it in a terminal', () => {
       then: 'This run is over: it was closed before everything came back. Tell the owner what came back in two or three lines, in plain words. For a new run now, run `ranktape run --again`.',
     });
     expect(plain(runLines(stopped))).toEqual([
-      'Run for clipten.com',
-      'The owner of clipten.com pressed Run in RankTape and sees each result there the moment it arrives.',
+      'Run for clipfen.com',
+      'The owner of clipfen.com pressed Run in RankTape and sees each result there the moment it arrives.',
       '',
       'Where the site stands  1 of 3 sent',
       '  The run was closed before the rest came back.',

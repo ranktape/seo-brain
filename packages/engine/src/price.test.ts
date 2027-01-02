@@ -5,8 +5,8 @@ const said = (text: string, place: PricePlace = 'home') => priceInWords(text, pl
 const page = (text: string, ...data: Array<Record<string, unknown>>) => ({ text, jsonLd: data.map((d) => ({ type: String(d['@type']), data: d })) }) as never;
 
 describe('what a page costs', () => {
-  test("clipten.com, 28 December 2026: a drawing of a receipt isn't the price of a free app", () => {
-    const text = 'Copy and paste multiple things at once. Every feature, free. Order A-2207 2 × Desk lamp 1 × Chair Total $1,280.00 Lake day. Is ClipTen free? ClipTen is free for everyone.';
+  test("clipfen.com, 28 December 2026: a drawing of a receipt isn't the price of a free app", () => {
+    const text = 'Copy and paste multiple things at once. Every feature, free. Order A-2207 2 × Desk lamp 1 × Chair Total $1,280.00 Lake day. Is ClipFen free? ClipFen is free for everyone.';
     expect(priceOn(page(text, { '@type': 'SoftwareApplication', offers: { price: '0', priceCurrency: 'USD' } }), 'home')).toEqual({ text: 'Free', free: true, from: 'data' });
     // Without the data, its own words say the same.
     expect(said(text)).toBe('Free');

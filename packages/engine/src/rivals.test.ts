@@ -107,7 +107,7 @@ describe('the sentence to say who you are for', () => {
 
 describe('rivals the owner wrote a page about', () => {
   const at = (path: string, html: string) => parsePage(html, `https://clipto.example${path}`, { status: 200, ms: 1, xRobots: '', contentType: 'text/html', finalUrl: `https://clipto.example${path}`, depth: 0 });
-  // The home page links to a page about each rival, the way clipten.com does; those pages weren't read by the test.
+  // The home page links to a page about each rival, the way clipfen.com does; those pages weren't read by the test.
   const home = at(
     '/',
     `<html><head><title>Clipto - Ten clipboards on number keys</title></head><body><h1>Ten clipboards</h1>

@@ -301,7 +301,7 @@ async function main(): Promise<void> {
     case 'doctor':
       return doctorCommand(args);
     default:
-      // `ranktape clipten.com` is the obvious thing to type.
+      // `ranktape clipfen.com` is the obvious thing to type.
       if (/\./.test(command) || /^https?:/.test(command)) return testCommand(parseArgs([command, ...rest]));
       throw new CliError(`Unknown command "${command}". Run: ranktape help`);
   }

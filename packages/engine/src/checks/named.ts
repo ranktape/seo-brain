@@ -13,7 +13,7 @@ export function namedChecks(c: Ctx): Check[] {
   const C = compactName(brand.name);
 
   // One name, one spelling
-  // Other spellings the site names on purpose ("also written Clip Ten", alternateName) are help for people, not a slip.
+  // Other spellings the site names on purpose ("also written Clip Fen", alternateName) are help for people, not a slip.
   const declared = new Set(crawl.pages.flatMap((p) => p.jsonLd.flatMap((j) => (Array.isArray(j.data.alternateName) ? (j.data.alternateName as unknown[]) : [j.data.alternateName]))).filter((x): x is string => typeof x === 'string').map((x) => x.toLowerCase()));
   const explained = (f: string) => crawl.pages.some((p) => new RegExp(`(?:also|sometimes|often|or) (?:written|spelled|spelt|called|known|typed|searched)[^.]{0,120}\\b${f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(p.text));
   // "umami" in a logo and "a bear" in a sentence are the same spelling in small letters.

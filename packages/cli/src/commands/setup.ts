@@ -8,8 +8,8 @@ import { allLinks, currentLink, readProject, stateDir, writeProject, type Projec
 import { bold, CliError, dim, flag, green, has, list, say, yellow, type Args } from '../ui';
 
 const QUESTIONS: Array<{ key: keyof ProjectFile; ask: string; hint: string; many?: boolean }> = [
-  { key: 'url', ask: 'Your site address', hint: 'clipten.com' },
-  { key: 'brand', ask: 'What is it called, written exactly', hint: 'ClipTen' },
+  { key: 'url', ask: 'Your site address', hint: 'clipfen.com' },
+  { key: 'brand', ask: 'What is it called, written exactly', hint: 'ClipFen' },
   { key: 'oneLine', ask: 'What does it do, in one line', hint: 'Keeps ten things on your clipboard at once' },
   { key: 'category', ask: 'What would someone search if they had never heard of you', hint: 'clipboard manager' },
   { key: 'audience', ask: 'Who gets the most from it', hint: 'support teams who paste the same things all day' },

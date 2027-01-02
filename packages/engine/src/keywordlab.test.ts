@@ -48,8 +48,8 @@ describe('the keyword lab', () => {
       answered: r.answered,
       pages: [{ page: '/best-clipboard-manager-for-mac', title: 'Best Clipboard Manager for Mac' }],
       queries: [
-        { query: 'clipboard manager windows', page: 'https://clipten.com/best-clipboard-manager-for-windows', clicks: 0, impressions: 19, position: 26.3 },
-        { query: 'clipboard manager software', page: 'https://clipten.com/best-clipboard-manager-for-windows', clicks: 0, impressions: 5, position: 81 },
+        { query: 'clipboard manager windows', page: 'https://clipfen.com/best-clipboard-manager-for-windows', clicks: 0, impressions: 19, position: 26.3 },
+        { query: 'clipboard manager software', page: 'https://clipfen.com/best-clipboard-manager-for-windows', clicks: 0, impressions: 5, position: 81 },
       ],
       metrics: [{ keyword: 'clipboard manager mac', volume: 1300, difficulty: 22 }],
       serps: [{ query: 'clipboard manager vs ditto', verdict: 'open' }],

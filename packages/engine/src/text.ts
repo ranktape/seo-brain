@@ -14,7 +14,7 @@ export function compactName(s: string): string {
 }
 
 /**
- * Does this search really mention the name? "cliptent limited" contains the letters of "clipten"
+ * Does this search really mention the name? "clipfent limited" contains the letters of "clipfen"
  * but it's a different word, so whole words only.
  */
 export function mentionsName(suggestion: string, name: string): boolean {

@@ -43,7 +43,7 @@ function writtenForms(name: string, pages: PageFacts[]): string[] {
   const letters = compactName(name).split('');
   if (letters.length < 3) return [name];
   const escaped = letters.map((l) => l.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  // Not inside an address or an email: "clipten.com" says nothing about how you spell your name.
+  // Not inside an address or an email: "clipfen.com" says nothing about how you spell your name.
   const re = new RegExp(`(?<![\\p{L}\\p{N}@/.-])${escaped.join('[ -]?')}(?![\\p{L}\\p{N}@]|\\.[a-z]{2,})`, 'giu');
   const seen = new Map<string, number>();
   // pocketbase.io: "Pocket<span>Base</span>" in the footer is one word on the screen; the space in it is ours.
@@ -60,7 +60,7 @@ function writtenForms(name: string, pages: PageFacts[]): string[] {
   }
   const ranked = [...seen.entries()].sort((a, b) => b[1] - a[1]);
   const total = ranked.reduce((a, [, n]) => a + n, 0);
-  // Saying "ClipTen, sometimes written Clip Ten" once is good practice, not inconsistency.
+  // Saying "ClipFen, sometimes written Clip Fen" once is good practice, not inconsistency.
   // A spelling only counts as a second spelling if it's used often enough to confuse.
   const forms = ranked.filter(([, n], i) => i === 0 || n / total >= 0.1).map(([f]) => f);
   return forms.length ? forms : [name];
@@ -75,7 +75,7 @@ function leadsTo(all: string[], typed: string, brand: string): string {
   const firstWords = new Map<string, number>();
   for (const s of all) {
     const w = s.split(/\s+/)[0] ?? '';
-    // Part of your own name ("clip" for "clipten") isn't somewhere else. It's just a shorter search.
+    // Part of your own name ("clip" for "clipfen") isn't somewhere else. It's just a shorter search.
     if (w.length < 3 || /^\d/.test(w) || w === t || brand.includes(compactName(w)) || compactName(w) === brand) continue;
     firstWords.set(w, (firstWords.get(w) ?? 0) + 1);
   }

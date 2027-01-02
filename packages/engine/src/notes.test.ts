@@ -46,13 +46,13 @@ describe('what a finding says', () => {
     expect(doorsNote(null)).toBeNull();
   });
 
-  const spelling = (o: Partial<SpellingResult>): SpellingResult => ({ typed: 'clipten', how: '', likely: 1, suggested: {}, reachesYou: false, leadsTo: '', rank: null, topResult: '', ...o });
+  const spelling = (o: Partial<SpellingResult>): SpellingResult => ({ typed: 'clipfen', how: '', likely: 1, suggested: {}, reachesYou: false, leadsTo: '', rank: null, topResult: '', ...o });
   test('the name: known, sent elsewhere, unknown, and silent when no search box answered', () => {
     expect(nameNote('Acme', spelling({ typed: 'acme', reachesYou: true, suggested: { google: ['acme login', 'acmeology'], bing: ['acme'] } }))).toMatchObject({ tone: 'good', seen: ['acme login', 'acme'] });
-    expect(nameNote('ClipTen', spelling({ leadsTo: 'leptin', suggested: { google: ['leptin'] } }))).toMatchObject({ tone: 'gap', says: 'Type “clipten” and search boxes offer “leptin” instead.' });
-    expect(nameNote('ClipTen', spelling({ suggested: { google: [] } }))).toMatchObject({ tone: 'fact' });
-    expect(nameNote('ClipTen', spelling({}))).toBeNull();
-    expect(nameNote('ClipTen', null)).toBeNull();
+    expect(nameNote('ClipFen', spelling({ leadsTo: 'leptin', suggested: { google: ['leptin'] } }))).toMatchObject({ tone: 'gap', says: 'Type “clipfen” and search boxes offer “leptin” instead.' });
+    expect(nameNote('ClipFen', spelling({ suggested: { google: [] } }))).toMatchObject({ tone: 'fact' });
+    expect(nameNote('ClipFen', spelling({}))).toBeNull();
+    expect(nameNote('ClipFen', null)).toBeNull();
   });
 
   const word = (text: string, o: Partial<Keyword> = {}): Keyword => ({ text, demand: 50, fit: 1, intent: 'other', engines: ['google'], page: '', suggestPage: '/x', reach: 'wide', ...o });

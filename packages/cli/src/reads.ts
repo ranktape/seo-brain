@@ -161,7 +161,7 @@ function websiteFolders(cwd: string): string[] {
 
 /**
  * Where reads can be seen from, and the file that does it. The folder we're in first; if it isn't a website a host
- * serves, the one folder in the repo that is (ClipTen keeps its site in site/). Two such folders: we don't guess.
+ * serves, the one folder in the repo that is (ClipFen keeps its site in site/). Two such folders: we don't guess.
  */
 export function planReads(cwd: string, t: { server: string; domain: string }): ReadsPlan {
   const here = planReadsAt(cwd, t);
