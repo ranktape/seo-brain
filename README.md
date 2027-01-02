@@ -146,8 +146,9 @@ websites is there. [PRIVACY.md](PRIVACY.md) has the details.
 **A check says "not measured".** Then it couldn't be measured here (no browser, no key, no answer), and it doesn't touch your
 score. How the score is worked out: [docs/scoring.md](docs/scoring.md).
 
-**Can it follow my site over time?** That is what [RankTape](https://ranktape.com) does: visits, sales and Google searches
-next to what your agent changed. Everything on this page works without it.
+**Can it follow my site over time?** That is what [RankTape](https://github.com/ranktape/ranktape) does: visits, sales and
+Google searches next to what your agent changed, on your own server or [on ours](https://ranktape.com). Everything on this page works
+without it.
 
 ## Inside
 
