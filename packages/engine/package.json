@@ -21,6 +21,6 @@
     "./text": "./src/text.ts"
   },
   "dependencies": {
-    "node-html-parser": "^9.0.6"
+    "node-html-parser": "^9.1.0"
   }
 }
